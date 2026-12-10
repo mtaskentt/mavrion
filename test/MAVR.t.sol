@@ -13,12 +13,12 @@ contract MAVRTest {
 
     address private constant FOUNDER = address(0xA11CE);
     address private constant TREASURY = address(0xB0B);
-    address private constant DEVELOPMENT = address(0xD3);
+    address private constant COMMUNITY_SALES = address(0xC0FFEE);
 
     MAVR private token;
 
     function setUp() public {
-        token = new MAVR(FOUNDER, TREASURY, DEVELOPMENT);
+        token = new MAVR(FOUNDER, TREASURY, COMMUNITY_SALES);
     }
 
     function testFixedSupplyAndAllocation() public view {
@@ -26,7 +26,7 @@ contract MAVRTest {
         require(token.totalSupply() == 150_000_000 * unit, "wrong total supply");
         require(token.balanceOf(FOUNDER) == 50_000_000 * unit, "wrong founder allocation");
         require(token.balanceOf(TREASURY) == 50_000_000 * unit, "wrong treasury allocation");
-        require(token.balanceOf(DEVELOPMENT) == 50_000_000 * unit, "wrong development allocation");
+        require(token.balanceOf(COMMUNITY_SALES) == 50_000_000 * unit, "wrong community/sales allocation");
         require(token.decimals() == 18, "wrong decimals");
     }
 
@@ -66,11 +66,11 @@ contract MAVRTest {
 
     function testRejectsZeroWalletInConstructor() public {
         vm.expectRevert(MAVR.ZeroAddress.selector);
-        new MAVR(address(0), TREASURY, DEVELOPMENT);
+        new MAVR(address(0), TREASURY, COMMUNITY_SALES);
     }
 
     function testRejectsDuplicateAllocationWallets() public {
         vm.expectRevert(MAVR.DuplicateWallet.selector);
-        new MAVR(FOUNDER, FOUNDER, DEVELOPMENT);
+        new MAVR(FOUNDER, FOUNDER, COMMUNITY_SALES);
     }
 }
