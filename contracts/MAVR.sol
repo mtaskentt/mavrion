@@ -31,6 +31,7 @@ contract MAVR is IERC20Minimal {
     uint256 private _totalSupply;
 
     error ZeroAddress();
+    error DuplicateWallet();
     error InsufficientBalance();
     error InsufficientAllowance();
 
@@ -47,6 +48,12 @@ contract MAVR is IERC20Minimal {
             treasuryWallet == address(0) ||
             developmentWallet == address(0)
         ) revert ZeroAddress();
+
+        if (
+            founderWallet == treasuryWallet ||
+            founderWallet == developmentWallet ||
+            treasuryWallet == developmentWallet
+        ) revert DuplicateWallet();
 
         _mint(founderWallet, 50_000_000 * 10 ** 18);
         _mint(treasuryWallet, 50_000_000 * 10 ** 18);
