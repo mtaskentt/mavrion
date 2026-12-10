@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAVRION Shasta Deployment</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080b12;color:#edf2fa}
+body{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+main{border:1px solid #263449;border-radius:18px;padding:20px;background:#101722}
+h1{font-size:25px;margin:0 0 8px}p{color:#b9c5d5;line-height:1.5}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#3478f6;color:white;font-weight:700;font-size:16px;margin-top:12px}
+button:disabled{opacity:.45}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#080d16;padding:12px;border-radius:8px;color:#c9ddff}
+.status{padding:12px;border-radius:8px;background:#182536;margin-top:14px;min-height:24px}
+.warn{color:#ffd58a}
+.small{font-size:13px;color:#9eacc0}
+</style></head>
+<body><main>
+<h1>MAVRION · Shasta Deployment</h1>
+<p>This page compiles the published MAVR source and asks TronLink to sign a deployment on Shasta. It never asks for or reads a private key.</p>
+<p><b>Deployer wallet (TronLink):</b><br><code>TZAirtevyep43gNubEifv8eSF6tFRS8Dxw</code></p>
+<p><b>Founder / token recipient:</b><br><code>TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o</code></p>
+<p><b>Network:</b> Shasta testnet only · <b>Supply:</b> 150,000,000 MAVR · <b>Decimals:</b> 18</p>
+<div id="status" class="status">Ready. Connect and compile first.</div>
+<button id="connect">1 · Connect TronLink & compile</button>
+<button id="deploy" disabled>2 · Deploy to Shasta</button>
+<div id="details" class="small"></div>
+<p class="warn small">Do not proceed if TronLink shows Mainnet, a different deployer address, or an unexpected transaction. Review the wallet prompt before approving.</p>
+</main>
+<script type="module">
+const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion/main/contracts/MAVR.sol";
+const DEPLOYER = "TZAirtevyep43gNubEifv8eSF6tFRS8Dxw";
+const FOUNDER = "TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o";
+const EXPECTED_SUPPLY = 150000000n * 10n ** 18n;
+const $ = (id) => document.getElementById(id);
+let tronWeb = null, artifact = null, account = null;
+function status(message){ $("status").textContent = message; }
+async function connectAndCompile(){
+  $("connect").disabled = true;
+  try {
+    if (!window.tron || !window.tron.tronWeb) throw new Error("TronLink bağlantısı bulunamadı. Bu sayfa TronLink DApp tarayıcısında açılmalı.");
+    await window.tron.request({method:"eth_requestAccounts"});
+    tronWeb = window.tron.tronWeb;
+    account = tronWeb.defaultAddress?.base58;
+    if (!account) throw new Error("TronLink hesabı okunamadı.");
+    if (account !== DEPLOYER) throw new Error("Yanlış deployer hesabı. TronLink'te Shasta deployer adresi seçili olmalı.");
+    const host = String(tronWeb.fullNode?.host || "");
+    if (!host.toLowerCase().includes("shasta")) throw new Error("TronLink Shasta ağına bağlı görünmüyor. Mainnet'te işlem yapılmayacak.");
+    status("Connected to Shasta. Loading the exact GitHub source…");
+    const response = await fetch(SOURCE_URL, {cache:"no-store"});
+    if (!response.ok) throw new Error("GitHub kaynak dosyası alınamadı: HTTP " + response.status);
+    const source = await response.text();
+    if (!source.includes("pragma solidity 0.8.20;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVR.sol dosyası değil.");
+    status("Source loaded. Loading Solidity 0.8.20 compiler…");
+    const solcModule = await import("https://esm.sh/solc@0.8.20?bundle");
+    const solc = solcModule.default || solcModule;
+    const input = {
+      language:"Solidity",
+      sources:{"MAVR.sol":{content:source}},
+      settings:{optimizer:{enabled:true,runs:200},outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
+    };
+    const compiled = JSON.parse(solc.compile(JSON.stringify(input)));
+    const errors = (compiled.errors || []).filter(x => x.severity === "error");
+    if (errors.length) throw new Error(errors.map(x=>x.formattedMessage).join("\n"));
+    const contract = compiled.contracts?.["MAVR.sol"]?.MAVR;
+    if (!contract?.evm?.bytecode?.object) throw new Error("Derleme çıktısında MAVR bytecode bulunamadı.");
+    artifact = {abi:contract.abi,bytecode:contract.evm.bytecode.object};
+    $("details").textContent = "Compiler: " + solc.version() + " · Source: GitHub main · Contract: MAVR";
+    $("deploy").disabled = false;
+    status("Compilation successful. No transaction has been sent. Review the deploy button before continuing.");
+  } catch(e){ status("ERROR: " + (e?.message || String(e))); }
+  finally{$("connect").disabled=false;}
+}
+async function deploy(){
+  $("deploy").disabled=true;
+  try{
+    if(!tronWeb || !artifact) throw new Error("Connect and compile first.");
+    if(tronWeb.defaultAddress?.base58 !== DEPLOYER) throw new Error("TronLink account changed. Stop and reconnect.");
+    if(!String(tronWeb.fullNode?.host||"").toLowerCase().includes("shasta")) throw new Error("Network is not Shasta. Deployment cancelled.");
+    status("Building deployment transaction. Check the details in TronLink before signing.");
+    const tx = await tronWeb.transactionBuilder.createSmartContract({
+      abi:artifact.abi,
+      bytecode:artifact.bytecode,
+      feeLimit:1000000000,
+      callValue:0,
+      userFeePercentage:100,
+      originEnergyLimit:10000000,
+      parameters:[FOUNDER],
+      name:"MAVR"
+    }, account);
+    const signed = await tronWeb.trx.sign(tx);
+    if(!signed?.signature?.length) throw new Error("Wallet did not return a signature. No broadcast attempted.");
+    status("Signed in TronLink. Broadcasting to Shasta…");
+    const broadcast = await tronWeb.trx.sendRawTransaction(signed);
+    if(!broadcast?.result) throw new Error("Broadcast rejected: " + JSON.stringify(broadcast));
+    const txid = broadcast.txid || tx.txID;
+    $("details").textContent = "Transaction ID: " + txid + "\nExpected contract address (not yet confirmed): " + tronWeb.address.fromHex(tx.contract_address);
+    status("Broadcast accepted. Waiting for solidified receipt…");
+    let receipt=null;
+    for(let i=0;i<30;i++){
+      await new Promise(r=>setTimeout(r,2000));
+      try{
+        receipt=await tronWeb.trx.getTransactionInfo(txid);
+        if(receipt?.id) break;
+      }catch{}
+    }
+    if(!receipt?.id) throw new Error("No solidified receipt yet. Keep transaction ID; do not redeploy.");
+    if(receipt.receipt?.result !== "SUCCESS" || receipt.result === "FAILED") throw new Error("On-chain execution did not succeed. Receipt: "+JSON.stringify(receipt.receipt));
+    const address = receipt.contract_address ? tronWeb.address.fromHex(receipt.contract_address) : tronWeb.address.fromHex(tx.contract_address);
+    const deployed = await tronWeb.trx.getContract(address);
+    if(!deployed?.bytecode) throw new Error("Receipt succeeded but contract bytecode could not yet be confirmed. Address: "+address);
+    const instance = await tronWeb.contract(artifact.abi,address);
+    const [name,symbol,decimals,supply,balance] = await Promise.all([
+      instance.name().call(),instance.symbol().call(),instance.decimals().call(),instance.totalSupply().call(),instance.balanceOf(FOUNDER).call()
+    ]);
+    if(name!=="MAVRION" || symbol!=="MAVR" || Number(decimals)!==18 || BigInt(supply.toString())!==EXPECTED_SUPPLY || BigInt(balance.toString())!==EXPECTED_SUPPLY)
+      throw new Error("Deployment exists but token verification failed. Do not announce it. Contract: "+address);
+    $("details").textContent = "CONFIRMED\nContract: "+address+"\nTransaction: "+txid+"\nFounder balance: 150,000,000 MAVR";
+    status("SUCCESS: Shasta deployment and supply verification passed.");
+  }catch(e){status("STOP: "+(e?.message||String(e)));}
+  finally{$("deploy").disabled=false;}
+}
+$("connect").addEventListener("click",connectAndCompile);
+$("deploy").addEventListener("click",deploy);
+</script></body></html>
