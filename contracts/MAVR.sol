@@ -53,31 +53,31 @@ contract MAVR is IERC20Minimal {
         _mint(developmentWallet, 50_000_000 * 10 ** 18);
     }
 
-    function totalSupply() external view returns (uint256) {
+    function totalSupply() external view override returns (uint256) {
         return _totalSupply;
     }
 
-    function balanceOf(address account) external view returns (uint256) {
+    function balanceOf(address account) external view override returns (uint256) {
         return _balances[account];
     }
 
-    function transfer(address to, uint256 amount) external returns (bool) {
+    function transfer(address to, uint256 amount) external override returns (bool) {
         _transfer(msg.sender, to, amount);
         return true;
     }
 
-    function allowance(address tokenOwner, address spender) external view returns (uint256) {
+    function allowance(address tokenOwner, address spender) external view override returns (uint256) {
         return _allowances[tokenOwner][spender];
     }
 
-    function approve(address spender, uint256 amount) external returns (bool) {
+    function approve(address spender, uint256 amount) external override returns (bool) {
         if (spender == address(0)) revert ZeroAddress();
         _allowances[msg.sender][spender] = amount;
         emit Approval(msg.sender, spender, amount);
         return true;
     }
 
-    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool) {
         uint256 currentAllowance = _allowances[from][msg.sender];
         if (currentAllowance < amount) revert InsufficientAllowance();
 
