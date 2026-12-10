@@ -49,6 +49,25 @@ const deployed = await tronWeb.contract().new({
 });
 
 const contractAddress = tronWeb.address.fromHex(deployed.address);
+
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+let contractAvailable = false;
+for (let attempt = 1; attempt <= 30; attempt++) {
+  try {
+    const onChainContract = await tronWeb.trx.getContract(contractAddress);
+    if (onChainContract?.bytecode) {
+      contractAvailable = true;
+      break;
+    }
+  } catch {
+    // The Shasta node may need a short time to index the deployment.
+  }
+  if (attempt < 30) await wait(2000);
+}
+if (!contractAvailable) {
+  throw new Error(`Shasta node did not confirm contract bytecode at ${contractAddress}. Check the deployment transaction before retrying.`);
+}
+
 const contract = await tronWeb.contract(artifact.abi, contractAddress);
 
 const expectedSupply = 150_000_000n * 10n ** 18n;
