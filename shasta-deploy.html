@@ -39,8 +39,10 @@ async function compileInWorker(source){
   const workerCode = `
     self.onmessage = async (event) => {
       try {
-        const module = await import("https://esm.sh/solc@0.8.20?bundle");
-        const solc = module.default || module;
+        importScripts("https://binaries.soliditylang.org/bin/soljson-v0.8.20+commit.a1b79de6.js");
+        const wrapperModule = await import("https://esm.sh/solc@0.8.20/wrapper?bundle");
+        const wrapper = wrapperModule.default || wrapperModule;
+        const solc = wrapper(self.Module);
         const input = {
           language:"Solidity",
           sources:{"MAVR.sol":{content:event.data.source}},
@@ -58,7 +60,7 @@ async function compileInWorker(source){
     };
   `;
   const blobUrl = URL.createObjectURL(new Blob([workerCode],{type:"text/javascript"}));
-  const worker = new Worker(blobUrl,{type:"module"});
+  const worker = new Worker(blobUrl);
   return await new Promise((resolve,reject)=>{
     const cleanup=()=>{worker.terminate();URL.revokeObjectURL(blobUrl);};
     worker.onmessage=(event)=>{cleanup();if(event.data?.ok)resolve(event.data);else reject(new Error(event.data?.error||"Worker derlemesi başarısız."));};
