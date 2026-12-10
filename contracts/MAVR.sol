@@ -13,9 +13,8 @@ interface IERC20Minimal {
 /**
  * @title MAVRION (MAVR)
  * @notice Fixed-supply TRC-20-compatible token for MAVRION NETWORK.
- * @dev No owner, no external mint function, no pause, no blacklist, and no transfer tax.
- *      The full supply is created once in the constructor and split across
- *      founder, treasury, and community/sales wallets.
+ * @dev The full 150 million supply is created once and assigned to the
+ *      founder wallet at deployment. No owner or external mint function.
  */
 contract MAVR is IERC20Minimal {
     string public constant name = "MAVRION";
@@ -29,33 +28,15 @@ contract MAVR is IERC20Minimal {
     uint256 private _totalSupply;
 
     error ZeroAddress();
-    error DuplicateWallet();
     error InsufficientBalance();
     error InsufficientAllowance();
 
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
-    constructor(
-        address founderWallet,
-        address treasuryWallet,
-        address communitySalesWallet
-    ) {
-        if (
-            founderWallet == address(0) ||
-            treasuryWallet == address(0) ||
-            communitySalesWallet == address(0)
-        ) revert ZeroAddress();
-
-        if (
-            founderWallet == treasuryWallet ||
-            founderWallet == communitySalesWallet ||
-            treasuryWallet == communitySalesWallet
-        ) revert DuplicateWallet();
-
-        _mint(founderWallet, 50_000_000 * 10 ** 18);
-        _mint(treasuryWallet, 50_000_000 * 10 ** 18);
-        _mint(communitySalesWallet, 50_000_000 * 10 ** 18);
+    constructor(address founderWallet) {
+        if (founderWallet == address(0)) revert ZeroAddress();
+        _mint(founderWallet, TOTAL_SUPPLY);
     }
 
     function totalSupply() external view override returns (uint256) {
