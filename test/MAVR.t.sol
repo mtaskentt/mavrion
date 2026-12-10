@@ -12,38 +12,36 @@ contract MAVRTest {
     Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
 
     address private constant FOUNDER = address(0xA11CE);
-    address private constant TREASURY = address(0xB0B);
-    address private constant COMMUNITY_SALES = address(0xC0FFEE);
+    address private constant OTHER = address(0xB0B);
 
     MAVR private token;
 
     function setUp() public {
-        token = new MAVR(FOUNDER, TREASURY, COMMUNITY_SALES);
+        token = new MAVR(FOUNDER);
     }
 
-    function testFixedSupplyAndAllocation() public view {
-        uint256 unit = 10 ** 18;
-        require(token.totalSupply() == 150_000_000 * unit, "wrong total supply");
-        require(token.balanceOf(FOUNDER) == 50_000_000 * unit, "wrong founder allocation");
-        require(token.balanceOf(TREASURY) == 50_000_000 * unit, "wrong treasury allocation");
-        require(token.balanceOf(COMMUNITY_SALES) == 50_000_000 * unit, "wrong community/sales allocation");
+    function testFixedSupplyAssignedToFounder() public view {
+        uint256 expectedSupply = 150_000_000 * 10 ** 18;
+        require(token.totalSupply() == expectedSupply, "wrong total supply");
+        require(token.balanceOf(FOUNDER) == expectedSupply, "founder must receive full supply");
+        require(token.balanceOf(OTHER) == 0, "other wallet must start empty");
         require(token.decimals() == 18, "wrong decimals");
     }
 
     function testTransfer() public {
         vm.prank(FOUNDER);
-        require(token.transfer(TREASURY, 25 ether), "transfer returned false");
-        require(token.balanceOf(FOUNDER) == 50_000_000 ether - 25 ether, "sender balance wrong");
-        require(token.balanceOf(TREASURY) == 50_000_000 ether + 25 ether, "recipient balance wrong");
+        require(token.transfer(OTHER, 25 ether), "transfer returned false");
+        require(token.balanceOf(FOUNDER) == 150_000_000 ether - 25 ether, "sender balance wrong");
+        require(token.balanceOf(OTHER) == 25 ether, "recipient balance wrong");
     }
 
     function testApproveAndTransferFrom() public {
         vm.prank(FOUNDER);
         require(token.approve(address(this), 40 ether), "approve returned false");
         require(token.allowance(FOUNDER, address(this)) == 40 ether, "allowance wrong");
-        require(token.transferFrom(FOUNDER, TREASURY, 15 ether), "transferFrom returned false");
+        require(token.transferFrom(FOUNDER, OTHER, 15 ether), "transferFrom returned false");
         require(token.allowance(FOUNDER, address(this)) == 25 ether, "allowance not reduced");
-        require(token.balanceOf(TREASURY) == 50_000_000 ether + 15 ether, "transferFrom balance wrong");
+        require(token.balanceOf(OTHER) == 15 ether, "transferFrom balance wrong");
     }
 
     function testRejectsZeroRecipient() public {
@@ -55,22 +53,17 @@ contract MAVRTest {
     function testRejectsInsufficientBalance() public {
         vm.prank(FOUNDER);
         vm.expectRevert(MAVR.InsufficientBalance.selector);
-        token.transfer(TREASURY, 50_000_001 ether);
+        token.transfer(OTHER, 150_000_001 ether);
     }
 
     function testRejectsInsufficientAllowance() public {
         vm.prank(FOUNDER);
         vm.expectRevert(MAVR.InsufficientAllowance.selector);
-        token.transferFrom(FOUNDER, TREASURY, 1);
+        token.transferFrom(FOUNDER, OTHER, 1);
     }
 
     function testRejectsZeroWalletInConstructor() public {
         vm.expectRevert(MAVR.ZeroAddress.selector);
-        new MAVR(address(0), TREASURY, COMMUNITY_SALES);
-    }
-
-    function testRejectsDuplicateAllocationWallets() public {
-        vm.expectRevert(MAVR.DuplicateWallet.selector);
-        new MAVR(FOUNDER, FOUNDER, COMMUNITY_SALES);
+        new MAVR(address(0));
     }
 }
