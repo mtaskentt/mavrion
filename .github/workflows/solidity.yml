@@ -36,6 +36,8 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         run: npm install
+      - name: Check Shasta deployment script syntax
+        run: node --check scripts/deploy-shasta.mjs
       - name: Compile for TRON with TronBox
         run: npx tronbox compile
 
