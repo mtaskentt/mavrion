@@ -475,12 +475,29 @@ footer p {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MAVRION NETWORK",
-  "url": "https://mtaskentt.github.io/mavrion/",
-  "logo": "https://mtaskentt.github.io/mavrion/file_00000000e04481f4a962823da07d392e.webp",
-  "email": "mavrionnetwork@gmail.com",
-  "description": "Independent Web3 technology, blockchain intelligence, multi-chain tools and digital infrastructure for the decentralized world."
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mtaskentt.github.io/mavrion/#organization",
+      "name": "MAVRION NETWORK",
+      "alternateName": "MAVRION",
+      "url": "https://mtaskentt.github.io/mavrion/",
+      "logo": "https://mtaskentt.github.io/mavrion/file_00000000e04481f4a962823da07d392e.webp",
+      "email": "mavrionnetwork@gmail.com",
+      "description": "MAVRION NETWORK is an independent Web3 and blockchain technology project exploring decentralized networks, multi-chain infrastructure, digital tools and blockchain intelligence."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mtaskentt.github.io/mavrion/#website",
+      "name": "MAVRION NETWORK",
+      "alternateName": "MAVRION",
+      "url": "https://mtaskentt.github.io/mavrion/",
+      "publisher": {
+        "@id": "https://mtaskentt.github.io/mavrion/#organization"
+      },
+      "inLanguage": "en"
+    }
+  ]
 }
 </script>
 </head>
