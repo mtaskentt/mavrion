@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+pragma solidity 0.8.20;
 
 interface IERC20Minimal {
     function totalSupply() external view returns (uint256);
@@ -12,11 +12,10 @@ interface IERC20Minimal {
 
 /**
  * @title MAVRION (MAVR)
- * @notice Fixed-supply token for MAVRION NETWORK.
- * @dev No owner, no mint function, no pause, no blacklist, and no transfer tax.
+ * @notice Fixed-supply TRC-20-compatible token for MAVRION NETWORK.
+ * @dev No owner, no external mint function, no pause, no blacklist, and no transfer tax.
  *      The full supply is created once in the constructor and split across
  *      founder, treasury, and community/sales wallets.
- *      Compile with the TRON Solidity compiler before TRON deployment.
  */
 contract MAVR is IERC20Minimal {
     string public constant name = "MAVRION";
