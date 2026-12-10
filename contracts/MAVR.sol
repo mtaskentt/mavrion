@@ -2,12 +2,12 @@
 pragma solidity ^0.8.24;
 
 interface IERC20Minimal {
-    function totalSupply() external view returns (uint256);
-    function balanceOf(address account) external view returns (uint256);
-    function transfer(address to, uint256 amount) external returns (bool);
-    function allowance(address tokenOwner, address spender) external view returns (uint256);
-    function approve(address spender, uint256 amount) external returns (bool);
-    function transferFrom(address from, address to, uint256 amount) external returns (bool);
+    function totalSupply() external override view returns (uint256);
+    function balanceOf(address account) external override view returns (uint256);
+    function transfer(address to, uint256 amount) external override returns (bool);
+    function allowance(address tokenOwner, address spender) external override view returns (uint256);
+    function approve(address spender, uint256 amount) external override returns (bool);
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool);
 }
 
 
