@@ -5,7 +5,8 @@
   "description": "MAVRION NETWORK TRC-20 token development",
   "scripts": {
     "compile:tron": "tronbox compile",
-    "test": "forge test -vvv"
+    "test": "forge test -vvv",
+    "deploy:shasta": "node scripts/deploy-shasta.mjs"
   },
   "devDependencies": {
     "tronbox": "4.10.0"
