@@ -57,7 +57,7 @@ async function connectAndCompile(){
     const input = {
       language:"Solidity",
       sources:{"MAVR.sol":{content:source}},
-      settings:{optimizer:{enabled:true,runs:200},outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
+      settings:{optimizer:{enabled:true,runs:200},evmVersion:"istanbul",outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
     };
     const compiled = JSON.parse(solc.compile(JSON.stringify(input)));
     const errors = (compiled.errors || []).filter(x => x.severity === "error");
