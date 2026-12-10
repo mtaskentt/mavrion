@@ -23,6 +23,6 @@
       "tronweb": "6.5.2"
     },
     "glob": "14.0.6",
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.10"
   }
 }
