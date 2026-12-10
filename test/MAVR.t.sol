@@ -68,4 +68,9 @@ contract MAVRTest {
         vm.expectRevert(MAVR.ZeroAddress.selector);
         new MAVR(address(0), TREASURY, DEVELOPMENT);
     }
+
+    function testRejectsDuplicateAllocationWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, FOUNDER, DEVELOPMENT);
+    }
 }
