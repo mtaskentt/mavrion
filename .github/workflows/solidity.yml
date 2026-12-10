@@ -8,6 +8,8 @@ on:
       - "foundry.toml"
       - "package.json"
       - "tronbox-config.js"
+      - "scripts/**"
+      - "scripts/**"
       - ".github/workflows/solidity.yml"
   pull_request:
     paths:
