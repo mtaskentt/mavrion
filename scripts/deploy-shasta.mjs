@@ -3,16 +3,12 @@ import { readFile } from "node:fs/promises";
 
 const privateKey = process.env.TRON_PRIVATE_KEY;
 const founderWallet = process.env.MAVR_FOUNDER_WALLET;
-const treasuryWallet = process.env.MAVR_TREASURY_WALLET;
-const communitySalesWallet = process.env.MAVR_COMMUNITY_SALES_WALLET;
 
 if (!/^[0-9a-fA-F]{64}$/.test(privateKey ?? "")) {
   throw new Error("Set TRON_PRIVATE_KEY to the 64-character private key of a dedicated Shasta test wallet.");
 }
-
-const allocationWallets = [founderWallet, treasuryWallet, communitySalesWallet];
-if (allocationWallets.some((address) => !address)) {
-  throw new Error("Set MAVR_FOUNDER_WALLET, MAVR_TREASURY_WALLET, and MAVR_COMMUNITY_SALES_WALLET.");
+if (!founderWallet) {
+  throw new Error("Set MAVR_FOUNDER_WALLET to the public TRON address that will receive the full supply.");
 }
 
 const tronWeb = new TronWeb({
@@ -20,15 +16,10 @@ const tronWeb = new TronWeb({
   privateKey
 });
 
-let normalizedWallets;
 try {
-  normalizedWallets = allocationWallets.map((address) => tronWeb.address.toHex(address).toLowerCase());
+  tronWeb.address.toHex(founderWallet);
 } catch {
-  throw new Error("All allocation wallets must be valid TRON addresses.");
-}
-
-if (new Set(normalizedWallets).size !== 3) {
-  throw new Error("Founder, treasury, and community/sales wallets must be three different addresses.");
+  throw new Error("MAVR_FOUNDER_WALLET must be a valid TRON address.");
 }
 
 const artifactPath = new URL("../build/contracts/MAVR.json", import.meta.url);
@@ -38,14 +29,14 @@ if (!Array.isArray(artifact.abi) || !/^(0x)?[0-9a-fA-F]+$/.test(artifact.bytecod
 }
 
 console.log("Deploying MAVRION to TRON Shasta only.");
-console.log("Allocation wallets validated. Private key will not be printed.");
+console.log("Founder address validated. Private key will not be printed.");
 
 const deployed = await tronWeb.contract().new({
   abi: artifact.abi,
   bytecode: artifact.bytecode,
   feeLimit: 1_000_000_000,
   callValue: 0,
-  parameters: allocationWallets
+  parameters: [founderWallet]
 });
 
 const contractAddress = tronWeb.address.fromHex(deployed.address);
@@ -69,16 +60,13 @@ if (!contractAvailable) {
 }
 
 const contract = await tronWeb.contract(artifact.abi, contractAddress);
-
 const expectedSupply = 150_000_000n * 10n ** 18n;
-const [name, symbol, decimals, totalSupply, founderBalance, treasuryBalance, communitySalesBalance] = await Promise.all([
+const [name, symbol, decimals, totalSupply, founderBalance] = await Promise.all([
   contract.name().call(),
   contract.symbol().call(),
   contract.decimals().call(),
   contract.totalSupply().call(),
-  contract.balanceOf(founderWallet).call(),
-  contract.balanceOf(treasuryWallet).call(),
-  contract.balanceOf(communitySalesWallet).call()
+  contract.balanceOf(founderWallet).call()
 ]);
 
 const toBigInt = (value) => BigInt(value.toString());
@@ -87,12 +75,10 @@ if (
   symbol !== "MAVR" ||
   Number(decimals) !== 18 ||
   toBigInt(totalSupply) !== expectedSupply ||
-  toBigInt(founderBalance) !== 50_000_000n * 10n ** 18n ||
-  toBigInt(treasuryBalance) !== 50_000_000n * 10n ** 18n ||
-  toBigInt(communitySalesBalance) !== 50_000_000n * 10n ** 18n
+  toBigInt(founderBalance) !== expectedSupply
 ) {
   throw new Error("On-chain verification failed. Do not announce or distribute this deployment.");
 }
 
-console.log("Shasta deployment and initial supply checks passed.");
+console.log("Shasta deployment and full founder allocation checks passed.");
 console.log(`MAVR contract: ${contractAddress}`);
