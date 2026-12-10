@@ -35,6 +35,37 @@ const EXPECTED_SUPPLY = 150000000n * 10n ** 18n;
 const $ = (id) => document.getElementById(id);
 let tronWeb = null, artifact = null, account = null;
 function status(message){ $("status").textContent = message; }
+async function compileInWorker(source){
+  const workerCode = `
+    self.onmessage = async (event) => {
+      try {
+        const module = await import("https://esm.sh/solc@0.8.20?bundle");
+        const solc = module.default || module;
+        const input = {
+          language:"Solidity",
+          sources:{"MAVR.sol":{content:event.data.source}},
+          settings:{optimizer:{enabled:true,runs:200},evmVersion:"istanbul",outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
+        };
+        const output = JSON.parse(solc.compile(JSON.stringify(input)));
+        const errors = (output.errors || []).filter(item => item.severity === "error");
+        if (errors.length) throw new Error(errors.map(item => item.formattedMessage).join("\\n"));
+        const contract = output.contracts?.["MAVR.sol"]?.MAVR;
+        if (!contract?.evm?.bytecode?.object) throw new Error("Derleme çıktısında MAVR bytecode bulunamadı.");
+        self.postMessage({ok:true,abi:contract.abi,bytecode:contract.evm.bytecode.object,version:solc.version()});
+      } catch (error) {
+        self.postMessage({ok:false,error:error?.message || String(error)});
+      }
+    };
+  `;
+  const blobUrl = URL.createObjectURL(new Blob([workerCode],{type:"text/javascript"}));
+  const worker = new Worker(blobUrl,{type:"module"});
+  return await new Promise((resolve,reject)=>{
+    const cleanup=()=>{worker.terminate();URL.revokeObjectURL(blobUrl);};
+    worker.onmessage=(event)=>{cleanup();if(event.data?.ok)resolve(event.data);else reject(new Error(event.data?.error||"Worker derlemesi başarısız."));};
+    worker.onerror=(event)=>{cleanup();reject(new Error(event.message||"Solidity worker başlatılamadı."));};
+    worker.postMessage({source});
+  });
+}
 async function connectAndCompile(){
   $("connect").disabled = true;
   try {
@@ -51,21 +82,11 @@ async function connectAndCompile(){
     if (!response.ok) throw new Error("GitHub kaynak dosyası alınamadı: HTTP " + response.status);
     const source = await response.text();
     if (!source.includes("pragma solidity 0.8.20;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVR.sol dosyası değil.");
-    status("Source loaded. Loading Solidity 0.8.20 compiler…");
-    const solcModule = await import("https://esm.sh/solc@0.8.20?bundle");
-    const solc = solcModule.default || solcModule;
-    const input = {
-      language:"Solidity",
-      sources:{"MAVR.sol":{content:source}},
-      settings:{optimizer:{enabled:true,runs:200},evmVersion:"istanbul",outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
-    };
-    const compiled = JSON.parse(solc.compile(JSON.stringify(input)));
-    const errors = (compiled.errors || []).filter(x => x.severity === "error");
-    if (errors.length) throw new Error(errors.map(x=>x.formattedMessage).join("\n"));
-    const contract = compiled.contracts?.["MAVR.sol"]?.MAVR;
-    if (!contract?.evm?.bytecode?.object) throw new Error("Derleme çıktısında MAVR bytecode bulunamadı.");
-    artifact = {abi:contract.abi,bytecode:contract.evm.bytecode.object};
-    $("details").textContent = "Compiler: " + solc.version() + " · Source: GitHub main · Contract: MAVR";
+    status("Source loaded. Compiling Solidity 0.8.20 in a background worker…");
+    const compiled = await compileInWorker(source);
+    artifact = {abi:compiled.abi,bytecode:compiled.bytecode};
+
+    $("details").textContent = "Compiler: " + compiled.version + " · Source: GitHub main · Contract: MAVR";
     $("deploy").disabled = false;
     status("Compilation successful. No transaction has been sent. Review the deploy button before continuing.");
   } catch(e){ status("ERROR: " + (e?.message || String(e))); }
