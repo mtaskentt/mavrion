@@ -36,6 +36,10 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         run: npm install
+      - name: Audit npm dependency tree
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(name + " | " + v.severity + " | direct=" + v.isDirect + " | fix=" + JSON.stringify(v.fixAvailable))'
       - name: Check Shasta deployment script syntax
         run: node --check scripts/deploy-shasta.mjs
       - name: Compile for TRON with TronBox
