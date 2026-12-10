@@ -10,14 +10,13 @@ interface IERC20Minimal {
     function transferFrom(address from, address to, uint256 amount) external returns (bool);
 }
 
-
-
 /**
  * @title MAVRION (MAVR)
- * @notice Fixed-supply ERC-20 token for MAVRION NETWORK.
+ * @notice Fixed-supply token for MAVRION NETWORK.
  * @dev No owner, no mint function, no pause, no blacklist, and no transfer tax.
  *      The full supply is created once in the constructor and split across
- *      three destination wallets. Review and test before any mainnet deployment.
+ *      founder, treasury, and community/sales wallets.
+ *      Compile with the TRON Solidity compiler before TRON deployment.
  */
 contract MAVR is IERC20Minimal {
     string public constant name = "MAVRION";
@@ -41,23 +40,23 @@ contract MAVR is IERC20Minimal {
     constructor(
         address founderWallet,
         address treasuryWallet,
-        address developmentWallet
+        address communitySalesWallet
     ) {
         if (
             founderWallet == address(0) ||
             treasuryWallet == address(0) ||
-            developmentWallet == address(0)
+            communitySalesWallet == address(0)
         ) revert ZeroAddress();
 
         if (
             founderWallet == treasuryWallet ||
-            founderWallet == developmentWallet ||
-            treasuryWallet == developmentWallet
+            founderWallet == communitySalesWallet ||
+            treasuryWallet == communitySalesWallet
         ) revert DuplicateWallet();
 
         _mint(founderWallet, 50_000_000 * 10 ** 18);
         _mint(treasuryWallet, 50_000_000 * 10 ** 18);
-        _mint(developmentWallet, 50_000_000 * 10 ** 18);
+        _mint(communitySalesWallet, 50_000_000 * 10 ** 18);
     }
 
     function totalSupply() external view override returns (uint256) {
@@ -117,4 +116,3 @@ contract MAVR is IERC20Minimal {
         emit Transfer(address(0), to, amount);
     }
 }
-
