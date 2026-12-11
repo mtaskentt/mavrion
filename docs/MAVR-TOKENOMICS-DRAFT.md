@@ -1,15 +1,15 @@
 # MAVR Tokenomics — Draft Allocation Proposal
 
-**Document status:** Working proposal — not approved for deployment or token distribution  
+**Document status:** Founder-approved allocation baseline for planning; technical, legal and distribution implementation still pending  
 **Project:** MAVRION NETWORK  
 **Token:** MAVR  
 **Target total supply:** 150,000,000 MAVR  
 **Decimals:** 18  
 **Supply policy:** Fixed supply; no future minting. Any future burn must come only from already allocated tokens, be publicly disclosed, and be irreversible.
 
-> This document proposes an initial allocation framework for discussion and technical planning. It does not create legal rights, transfer tokens, reserve liquidity, promise returns, or authorize a sale. Percentages and schedules require explicit project-owner approval before implementation.
+ > The six allocation percentages and amounts below reflect the founder's current project decision for planning. This document does not create legal rights, transfer tokens, reserve liquidity, promise returns, or authorize a sale. Operational controls, wallet setup, legal review and mainnet implementation remain pending.
 
-## 1. Proposed allocation — equal founder and community shares
+## 1. Agreed allocation baseline — equal founder and community shares
 
 | Allocation | Share | MAVR amount | Intended purpose |
 |---|---:|---:|---|
@@ -21,18 +21,18 @@
 | Strategic partnerships | 5% | 7,500,000 | Milestone-based ecosystem integrations and strategic contributors |
 | **Total** | **100%** | **150,000,000** | |
 
-The founder and community allocations are now proposed at equal 25% shares each (37,500,000 MAVR apiece). The remaining 50% is retained for treasury, protocol development, liquidity and strategic partnerships. This replaces the earlier 20% founder / 30% community proposal. It remains a draft, not a confirmed final allocation.
+The current allocation decision is 25% founder and 25% community (37,500,000 MAVR each). The remaining 50% is assigned to treasury, protocol development, liquidity and strategic partnerships. This supersedes the earlier 20% founder / 30% community proposal. The allocation is the approved planning baseline; it has not yet been implemented on-chain.
 
 ## 2. Proposed release and control rules
 
-These are proposed safeguards, not existing on-chain locks.
+The founder's unlocked status is part of the current decision. Other controls below are implementation proposals, not existing on-chain locks.
 
 - **Founder — 37.5M:** Proposed fully unlocked allocation from the outset. The founder may transfer, sell or otherwise use these tokens at their discretion. No founder vesting schedule or mandatory lock is proposed. This unrestricted status must be clearly disclosed to the community.
-- **Community & ecosystem — 37.5M:** Release gradually over 60 months. Publish each program's purpose, eligibility, amount, recipient criteria and transaction references. Avoid a large unrestricted launch distribution.
-- **Treasury — 22.5M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Publish wallet address, signer policy and every material outflow. Do not treat the full allocation as immediately spendable.
+- **Community & ecosystem — 37.5M:** Release gradually over 60 months. Use controlled, staged community programs. Keep internal campaign tactics and unreleased roadmap details confidential, while disclosing material token distributions and any information required by law.
+- **Treasury — 22.5M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Use a documented multisignature policy and appropriate public disclosures for material movements. Do not treat the full allocation as immediately spendable.
 - **Protocol development — 22.5M:** Proposed 12-month cliff followed by 36 months of linear vesting. Payments to contributors should be tied to documented work or milestones.
 - **Liquidity & market operations — 22.5M:** Keep segregated from treasury and founder funds. Do not deploy before legal review, market design, security review and a public liquidity policy. Any lock, unlock, market-maker arrangement or inventory movement must be disclosed. This allocation is not a promise of exchange listing or price support.
-- **Strategic partnerships — 7.5M:** Proposed 12-month cliff followed by 24 months of milestone-based vesting. Publish recipient, purpose, agreement summary and release conditions where legally permissible.
+- **Strategic partnerships — 7.5M:** Proposed 12-month cliff followed by 24 months of milestone-based vesting. Keep partnership negotiations and unreleased plans confidential; make disclosures required by law and disclose material token transfers.
 
 ## 3. Distribution principles
 
@@ -40,7 +40,7 @@ These are proposed safeguards, not existing on-chain locks.
 2. Publish separate wallet addresses for each allocation before any mainnet distribution; never publish private keys or seed phrases.
 3. Prefer independently controlled multisignature custody for treasury and operational reserves.
 4. Use on-chain vesting/lock contracts where technically suitable and independently reviewed. A spreadsheet or public promise is not an enforceable lock.
-5. Publish a monthly or quarterly transparency report showing opening balance, releases, transfers, burns and closing balance for each allocation wallet.
+5. Maintain internal allocation and transaction records; make material disclosures at an appropriate cadence and comply with applicable legal disclosure duties. Unreleased strategy and campaign details may remain confidential.
 6. Do not promise a price, return, guaranteed liquidity, exchange listing or investment outcome.
 7. Do not sell or accept funds for Shasta testnet tokens. Clearly distinguish the testnet prototype from any future mainnet token.
 
@@ -59,8 +59,8 @@ Before a mainnet release, the project must decide whether to deploy with a caref
 
 ## 5. Approval gates before implementation
 
-- [ ] Project owner approves or revises all six allocation percentages and amounts.
-- [ ] Confirm the founder allocation is fully unlocked and disclose this clearly; no founder vesting schedule applies.
+- [x] Founder has approved the six allocation percentages and amounts as the planning baseline.
+- [x] Founder allocation is fully unlocked; no founder vesting schedule or mandatory lock applies.
 - [ ] Treasury multisig signers and threshold are selected securely.
 - [ ] Allocation wallet addresses are created and independently checked.
 - [ ] Contract architecture supports the intended custody and vesting model.
@@ -68,4 +68,4 @@ Before a mainnet release, the project must decide whether to deploy with a caref
 - [ ] Qualified Turkish legal review covers distribution, promotion, sale, liquidity and any exchange or intermediary activity.
 - [ ] Final tokenomics and wallet schedule are published before mainnet deployment.
 
-**Current decision:** Draft only. No mainnet deployment, token sale, liquidity operation, or allocation transfer is authorized by this document.
+**Current decision:** Allocation baseline approved for planning. No mainnet deployment, token sale, liquidity operation, or allocation transfer is authorized by this document.
