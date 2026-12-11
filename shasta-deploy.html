@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAVRION Shasta Deployment</title>
+<title>MAVRION Shasta Dağıtımı</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080b12;color:#edf2fa}
 body{max-width:720px;margin:0 auto;padding:24px 16px 48px}
@@ -17,18 +17,18 @@ code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#080d16;padding:
 </style></head>
 <body><main>
 <h1>MAVRION · Shasta Deployment</h1>
-<p>This page compiles the published MAVR source and asks TronLink to sign a deployment on Shasta. It never asks for or reads a private key.</p>
-<p><b>Deployer wallet (TronLink):</b><br><code>TZAirtevyep43gNubEifv8eSF6tFRS8Dxw</code></p>
-<p><b>Founder / token recipient:</b><br><code>TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o</code></p>
-<p><b>Network:</b> Shasta testnet only · <b>Supply:</b> 150,000,000 MAVR · <b>Decimals:</b> 18</p>
-<div id="status" class="status">Ready. Connect and compile first.</div>
-<button id="connect">1 · Connect TronLink & compile</button>
-<button id="deploy" disabled>2 · Deploy to Shasta</button>
+<p>Bu sayfa MAVRION sözleşmesini derler ve TronLink üzerinden yalnızca Shasta test ağında dağıtım imzası ister. Özel anahtarınızı veya kurtarma kelimelerinizi istemez.</p>
+<p><b>Dağıtıcı cüzdan (TronLink):</b><br><code>TZAirtevyep43gNubEifv8eSF6tFRS8Dxw</code></p>
+<p><b>Kurucu / token alıcısı:</b><br><code>TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o</code></p>
+<p><b>Ağ:</b> Yalnızca Shasta test ağı · <b>Arz:</b> 150.000.000 MAVRION · <b>Ondalık:</b> 18</p>
+<div id="status" class="status">Hazır. Önce TronLink bağlantısını kurup sözleşmeyi derleyin.</div>
+<button id="connect">1 · TronLink'i bağla ve derle</button>
+<button id="deploy" disabled>2 · Shasta ağına dağıt</button>
 <div id="details" class="small"></div>
-<p class="warn small">Do not proceed if TronLink shows Mainnet, a different deployer address, or an unexpected transaction. Review the wallet prompt before approving.</p>
+<p class="warn small">TronLink Mainnet gösterirse, dağıtıcı adresi farklıysa veya işlem beklenenden farklıysa devam etmeyin. Onaylamadan önce cüzdan ekranını dikkatle kontrol edin.</p>
 </main>
 <script type="module">
-const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion/main/contracts/MAVR.sol";
+const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion-network/fix/tronscan-solc-0.8.26/contracts/MavrionToken.sol";
 const DEPLOYER = "TZAirtevyep43gNubEifv8eSF6tFRS8Dxw";
 const FOUNDER = "TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o";
 const EXPECTED_SUPPLY = 150000000n * 10n ** 18n;
@@ -39,20 +39,20 @@ async function compileInWorker(source){
   const workerCode = `
     self.onmessage = async (event) => {
       try {
-        importScripts("https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.31+commit.c2812a3d.js");
-        const wrapperModule = await import("https://esm.sh/solc@0.8.31/wrapper?bundle");
+        importScripts("https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.26+commit.8a97fa7a.js");
+        const wrapperModule = await import("https://esm.sh/solc@0.8.26/wrapper?bundle");
         const wrapper = wrapperModule.default || wrapperModule;
         const solc = wrapper(self.Module);
         const input = {
           language:"Solidity",
-          sources:{"MAVR.sol":{content:event.data.source}},
+          sources:{"MavrionToken.sol":{content:event.data.source}},
           settings:{optimizer:{enabled:true,runs:200},evmVersion:"istanbul",outputSelection:{"*":{"*":["abi","evm.bytecode.object"]}}}
         };
         const output = JSON.parse(solc.compile(JSON.stringify(input)));
         const errors = (output.errors || []).filter(item => item.severity === "error");
         if (errors.length) throw new Error(errors.map(item => item.formattedMessage).join("\\n"));
-        const contract = output.contracts?.["MAVR.sol"]?.MAVR;
-        if (!contract?.evm?.bytecode?.object) throw new Error("Derleme çıktısında MAVR bytecode bulunamadı.");
+        const contract = output.contracts?.["MavrionToken.sol"]?.MavrionToken;
+        if (!contract?.evm?.bytecode?.object) throw new Error("Derleme çıktısında MavrionToken bytecode bulunamadı.");
         self.postMessage({ok:true,abi:contract.abi,bytecode:contract.evm.bytecode.object,version:solc.version()});
       } catch (error) {
         self.postMessage({ok:false,error:error?.message || String(error)});
@@ -83,12 +83,12 @@ async function connectAndCompile(){
     const response = await fetch(SOURCE_URL, {cache:"no-store"});
     if (!response.ok) throw new Error("GitHub kaynak dosyası alınamadı: HTTP " + response.status);
     const source = await response.text();
-    if (!source.includes("pragma solidity 0.8.31;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVR.sol dosyası değil.");
-    status("Source loaded. Compiling TRON Solidity 0.8.31 in a background worker…");
+    if (!source.includes("pragma solidity 0.8.26;") || !source.includes("contract MavrionToken")) throw new Error("GitHub kaynağı beklenen MAVRION 0.8.26 sözleşmesi değil.");
+    status("Source loaded. Solidity 0.8.26 ile sözleşme derleniyor…");
     const compiled = await compileInWorker(source);
     artifact = {abi:compiled.abi,bytecode:compiled.bytecode};
 
-    $("details").textContent = "Compiler: " + compiled.version + " (TRON build 0.8.31)" + " · Source: GitHub main · Contract: MAVR";
+    $("details").textContent = "Compiler: " + compiled.version + " · Source: mavrion-network / fix/tronscan-solc-0.8.26 · Contract: MavrionToken";
     $("deploy").disabled = false;
     status("Compilation successful. No transaction has been sent. Review the deploy button before continuing.");
   } catch(e){ status("ERROR: " + (e?.message || String(e))); }
@@ -109,7 +109,7 @@ async function deploy(){
       userFeePercentage:100,
       originEnergyLimit:10000000,
       parameters:[FOUNDER],
-      name:"MAVR"
+      name:"MavrionToken"
     }, account);
     const signed = await tronWeb.trx.sign(tx);
     if(!signed?.signature?.length) throw new Error("Wallet did not return a signature. No broadcast attempted.");
@@ -136,10 +136,10 @@ async function deploy(){
     const [name,symbol,decimals,supply,balance] = await Promise.all([
       instance.name().call(),instance.symbol().call(),instance.decimals().call(),instance.totalSupply().call(),instance.balanceOf(FOUNDER).call()
     ]);
-    if(name!=="MAVRION" || symbol!=="MAVR" || Number(decimals)!==18 || BigInt(supply.toString())!==EXPECTED_SUPPLY || BigInt(balance.toString())!==EXPECTED_SUPPLY)
+    if(name!=="MAVRION" || symbol!=="MAVRION" || Number(decimals)!==18 || BigInt(supply.toString())!==EXPECTED_SUPPLY || BigInt(balance.toString())!==EXPECTED_SUPPLY)
       throw new Error("Deployment exists but token verification failed. Do not announce it. Contract: "+address);
-    $("details").textContent = "CONFIRMED\nContract: "+address+"\nTransaction: "+txid+"\nFounder balance: 150,000,000 MAVR";
-    status("SUCCESS: Shasta deployment and supply verification passed.");
+    $("details").textContent = "CONFIRMED\nContract: "+address+"\nTransaction: "+txid+"\nKurucu bakiyesi: 150.000.000 MAVRION";
+    status("BAŞARILI: Shasta dağıtımı ve arz doğrulaması tamamlandı.");
   }catch(e){status("STOP: "+(e?.message||String(e)));}
   finally{$("deploy").disabled=false;}
 }
