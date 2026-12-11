@@ -60,6 +60,8 @@ A future Mainnet deployment is blocked pending reproducible build verification, 
 - [Android-only Shasta workflow](docs/ANDROID-SHASTA-WORKFLOW.md)
 - [Shasta test deployment runbook](docs/SHASTA-TEST-DEPLOYMENT-RUNBOOK.md)
 - [Mainnet launch readiness plan](docs/MAVRION-MAINNET-LAUNCH-PLAN.md)
+- [SunSwap liquidity launch checklist](docs/SUNSWAP-LIQUIDITY-READY.md)
+- [TronScan token submission draft](docs/MAVR-TRONSCAN-SUBMISSION-DRAFT.md)
 - [Initial paid service offers](docs/INITIAL-PAID-SERVICES.md)
 
 ## Product direction
