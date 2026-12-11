@@ -83,6 +83,56 @@ contract MAVRTest {
         new MAVR(FOUNDER, FOUNDER, TREASURY, DEVELOPMENT, LIQUIDITY, STRATEGIC);
     }
 
+    function testRejectsDuplicateTreasuryAndDevelopmentWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, TREASURY, LIQUIDITY, STRATEGIC);
+    }
+
+    function testRejectsDuplicateDevelopmentAndLiquidityWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, DEVELOPMENT, STRATEGIC);
+    }
+
+    function testRejectsDuplicateLiquidityAndStrategicWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, LIQUIDITY);
+    }
+
+    function testRejectsDuplicateFounderAndStrategicWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, FOUNDER);
+    }
+
+    function testRejectsDuplicateCommunityAndStrategicWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, COMMUNITY);
+    }
+
+    function testRejectsZeroCommunityWalletInConstructor() public {
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        new MAVR(FOUNDER, address(0), TREASURY, DEVELOPMENT, LIQUIDITY, STRATEGIC);
+    }
+
+    function testRejectsZeroTreasuryWalletInConstructor() public {
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        new MAVR(FOUNDER, COMMUNITY, address(0), DEVELOPMENT, LIQUIDITY, STRATEGIC);
+    }
+
+    function testRejectsZeroDevelopmentWalletInConstructor() public {
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, address(0), LIQUIDITY, STRATEGIC);
+    }
+
+    function testRejectsZeroLiquidityWalletInConstructor() public {
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, address(0), STRATEGIC);
+    }
+
+    function testRejectsZeroStrategicWalletInConstructor() public {
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, address(0));
+    }
+
     function testSupplyRemainsConstantAfterTransfers() public {
         uint256 supplyBefore = token.totalSupply();
         vm.prank(FOUNDER);
