@@ -37,7 +37,7 @@ Recorded properties in the source:
 - No external mint function, owner/admin role, pause, blacklist or upgrade function is present.
 - Includes `balanceOf`, `transfer`, `approve`, `allowance`, and `transferFrom`.
 - Emits `Transfer` and `Approval` events.
-- The earlier Shasta contract address recorded in this document is a separate, earlier testnet deployment. It is not evidence that the current six-allocation candidate has been deployed or that its bytecode matches the earlier contract.
+- Latest recorded Shasta test deployment: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj` (TXID: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`). The transaction was reported successful on Shasta. This record alone does not prove that the deployed bytecode exactly matches the current six-allocation source; reproducible-build comparison remains required.
 
 This is a source-level review only. It is not a formal audit, proof of safe deployment, or proof that the deployed bytecode exactly matches the current default-branch source.
 
@@ -90,7 +90,7 @@ Do not deploy until every gate below is complete.
 - [ ] Fund only the dedicated deployer account with the approved amount.
 - [ ] Have a second person independently verify the network and transaction details before signing.
 
-TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obtained through staking, delegation or TRX burn; Bandwidth can be obtained through eligible account resources, free quota where sufficient, delegation or TRX burn. Actual cost depends on the compiled bytecode, execution and current network parameters.
+TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obtained through staking, delegation or TRX burn; Bandwidth can be obtained through eligible account resources, free quota where sufficient, delegation or TRX burn. Actual cost depends on the compiled bytecode, constructor execution and current network parameters. The current deployment script sets `feeLimit` to 1,000,000,000 SUN (1,000 TRX) as a transaction cap, not as a quote or expected spend. Current TRON documentation states that `fee_limit` is capped by a live chain parameter (currently documented maximum 15,000 TRX) and Energy pricing / dynamic factors can change. Re-check current chain parameters and estimate the actual deployment Energy before signing; never assume the configured cap will be charged or that it guarantees success.
 
 ### Gate F — Mainnet deployment and verification
 
@@ -142,7 +142,7 @@ After deployment, publish the verified mainnet contract address, source verifica
 - TRON deployment guide: https://developers.tron.network/docs/deploying
 - TRON Bandwidth and Energy: https://developers.tron.network/docs/bandwidth-and-energy
 - TRON FeeLimit and Energy cost: https://developers.tron.network/docs/set-feelimit
-- Current test contract: https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg
+- Current test contract: https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj
 - Source repository: https://github.com/mtaskentt/mavrion
 
 ## 8. Sign-off record
@@ -156,4 +156,4 @@ After deployment, publish the verified mainnet contract address, source verifica
 
 ---
 
-**Release decision:** Mainnet deployment is blocked until all mandatory gates are complete. This plan is an operational checklist, not an audit or legal opinion.
+**Release decision:** Mainnet deployment is blocked until all mandatory gates are complete. This plan is an operational checklist, not an audit or legal opinion. No-cost repository preparation does not establish wallet ownership, independent security approval, legal clearance, funding, TronScan approval or a live SunSwap market.
