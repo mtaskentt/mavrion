@@ -8,7 +8,8 @@
     "test": "forge test -vvv",
     "deploy:shasta": "npm run compile:tron && node --env-file=.env scripts/deploy-shasta.mjs",
     "preflight:shasta": "npm run compile:tron && node --env-file=.env scripts/preflight-shasta.mjs",
-    "deploy:mainnet": "npm run compile:tron && node --env-file=.env scripts/deploy-mainnet.mjs"
+    "deploy:mainnet": "npm run compile:tron && node --env-file=.env scripts/deploy-mainnet.mjs",
+    "preflight:mainnet": "npm run compile:tron && node --env-file=.env scripts/preflight-mainnet.mjs"
   },
   "devDependencies": {
     "tronbox": "4.11.0"
