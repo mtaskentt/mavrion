@@ -9,8 +9,7 @@
     "deploy:shasta": "npm run compile:tron && node --env-file=.env scripts/deploy-shasta.mjs"
   },
   "devDependencies": {
-    "tronbox": "4.11.0",
-    "solc": "0.8.39"
+    "tronbox": "4.11.0"
   },
   "dependencies": {
     "tronweb": "6.5.2"
