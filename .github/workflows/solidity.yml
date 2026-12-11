@@ -54,6 +54,12 @@ jobs:
           node --check /tmp/mavr-shasta-deploy.mjs
       - name: Compile for TRON with TronBox
         run: npx tronbox compile
+      - name: Run read-only TRON Mainnet preflight
+        run: |
+          set -a
+          source .env.example
+          set +a
+          node scripts/preflight-mainnet.mjs
 
   foundry-tests:
     runs-on: ubuntu-latest
