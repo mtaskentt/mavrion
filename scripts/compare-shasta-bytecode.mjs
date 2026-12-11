@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import TronWeb from "tronweb";
+import { TronWeb } from "tronweb";
 
 const CONTRACT = "TH9T7zTM4frFHSTVYprr4hiSR13bFmr8Qw";
 const HOST = "https://api.shasta.trongrid.io";
