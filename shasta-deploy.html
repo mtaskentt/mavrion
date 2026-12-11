@@ -34,7 +34,7 @@ const $=id=>document.getElementById(id);let tronWeb,artifact,account;
 const status=s=>$("status").textContent=s;
 async function compile(source){
  status("Solidity 0.8.31 derleyicisi indiriliyor…");
- const url="https://binaries.soliditylang.org/wasm/soljson-v0.8.31+commit.c2812a3d.js";
+ const url="https://binaries.soliditylang.org/emscripten-wasm32/solc-emscripten-wasm32-v0.8.31+commit.fd3a2265.js";
  const res=await fetch(url);if(!res.ok)throw Error("Derleyici indirilemedi: HTTP "+res.status);
  const compilerScript=await res.text();
  const workerCode=`
