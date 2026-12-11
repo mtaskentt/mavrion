@@ -29,6 +29,7 @@ code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#080d16;padding:
 </main>
 <script type="module">
 const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion-network/fix/tronscan-solc-0.8.26/contracts/MavrionToken.sol";
+const COMPILER_URL = "https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.26+commit.8a97fa7a.js";
 const DEPLOYER = "TZAirtevyep43gNubEifv8eSF6tFRS8Dxw";
 const FOUNDER = "TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o";
 const EXPECTED_SUPPLY = 150000000n * 10n ** 18n;
@@ -36,10 +37,17 @@ const $ = (id) => document.getElementById(id);
 let tronWeb = null, artifact = null, account = null;
 function status(message){ $("status").textContent = message; }
 async function compileInWorker(source){
+  status("Resmi TRON Solidity 0.8.26 derleyicisi indiriliyor…");
+  const compilerResponse = await fetch(COMPILER_URL, {cache:"force-cache"});
+  if (!compilerResponse.ok) throw new Error("Solidity derleyicisi alınamadı: HTTP " + compilerResponse.status);
+  const compilerScript = await compilerResponse.text();
+  if (!compilerScript.includes("soljson") && !compilerScript.includes("Module")) throw new Error("İndirilen derleyici dosyası geçerli görünmüyor.");
   const workerCode = `
     self.onmessage = async (event) => {
       try {
-        importScripts("https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.26+commit.8a97fa7a.js");
+        const compilerBlobUrl = URL.createObjectURL(new Blob([event.data.compilerScript], {type:"text/javascript"}));
+        importScripts(compilerBlobUrl);
+        URL.revokeObjectURL(compilerBlobUrl);
         const wrapperModule = await import("https://esm.sh/solc@0.8.26/wrapper?bundle");
         const wrapper = wrapperModule.default || wrapperModule;
         const solc = wrapper(self.Module);
@@ -65,7 +73,7 @@ async function compileInWorker(source){
     const cleanup=()=>{worker.terminate();URL.revokeObjectURL(blobUrl);};
     worker.onmessage=(event)=>{cleanup();if(event.data?.ok)resolve(event.data);else reject(new Error(event.data?.error||"Worker derlemesi başarısız."));};
     worker.onerror=(event)=>{cleanup();reject(new Error(event.message||"Solidity worker başlatılamadı."));};
-    worker.postMessage({source});
+    worker.postMessage({source,compilerScript});
   });
 }
 async function connectAndCompile(){
