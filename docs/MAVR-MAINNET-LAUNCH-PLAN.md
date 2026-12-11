@@ -6,60 +6,49 @@
 **Target supply:** 150,000,000 MAVR
 **Decimals:** 18
 
-## Current verified repository facts
+## Current candidate contract
 
-- The current source file `contracts/MAVR.sol` declares name `MAVRION`, symbol `MAVR`, 18 decimals and a fixed initial supply of 150,000,000 × 10^18 base units.
-- The constructor assigns the entire initial supply to one `founderWallet` address.
-- There is no public/external mint function in the source.
-- This source inspection is not an independent audit and does not establish TRON Mainnet compatibility.
-- The repository's current source is a prototype; a Shasta testnet deployment is not a mainnet asset and has no financial value.
+The candidate in contracts/MAVR.sol now mints the fixed 150,000,000 supply once and assigns six explicit genesis allocations at construction:
 
-## Required launch gates
+| Allocation | Share | MAVR |
+|---|---:|---:|
+| Founder | 25% | 37,500,000 |
+| Community & ecosystem | 25% | 37,500,000 |
+| Treasury | 15% | 22,500,000 |
+| Protocol development | 15% | 22,500,000 |
+| Liquidity & market operations | 15% | 22,500,000 |
+| Strategic partnerships | 5% | 7,500,000 |
+| **Total** | **100%** | **150,000,000** |
 
-### 1. Resolve token distribution before deployment
-- [ ] Decide and document whether the 150M supply is deployed to one initial wallet and then distributed, or whether the deployment architecture is changed to support allocation wallets.
-- [ ] Independently verify all six allocation wallet addresses and custody arrangements.
-- [ ] Implement and test any required vesting/lock contracts before claiming that allocations are locked.
-- [ ] Reconcile the on-chain distribution with the founder-approved planning baseline:
-  - Founder: 37,500,000 (25%), fully unlocked.
-  - Community & ecosystem: 37,500,000 (25%).
-  - Treasury: 22,500,000 (15%).
-  - Protocol development: 22,500,000 (15%).
-  - Liquidity & market operations: 22,500,000 (15%).
-  - Strategic partnerships: 7,500,000 (5%).
-- [ ] Publish which amounts are circulating, reserved, locked, vested, or not yet distributed. Do not imply a paper allocation is an on-chain lock.
+All six recipient addresses are constructor inputs and must be non-zero and distinct. The contract has no public mint, owner, pause, blacklist, or upgrade function. The token contract does not impose vesting or time locks: each recipient controls its allocation immediately. Do not describe any allocation as locked unless a separate, reviewed vesting/custody mechanism actually enforces it.
 
-### 2. Technical validation
-- [ ] Pin the exact Solidity compiler, optimizer settings, source commit and deployment bytecode.
-- [ ] Compile with a TRON-compatible toolchain and confirm TVM compatibility; an EVM/Foundry test pass alone is insufficient.
-- [ ] Run unit, integration and negative tests on Shasta using the final candidate bytecode.
+## Technical validation
+
+- [ ] Pin the exact TRON Solidity compiler, optimizer settings, source commit and deployment bytecode.
+- [ ] Compile with TronBox using the pinned TRON Solidity compiler.
+- [ ] Run Foundry unit and negative tests against the exact candidate source.
+- [ ] Run final candidate bytecode on Shasta and independently read back name, symbol, decimals, totalSupply and all six balances.
 - [ ] Obtain an independent smart-contract security review.
-- [ ] Verify the final mainnet contract source and bytecode on TRONSCAN.
-- [ ] Independently read back name, symbol, decimals, totalSupply, balances and transfer behavior after deployment.
+- [ ] Verify the final Mainnet contract source and bytecode on TRONSCAN.
+- [ ] Re-run compatibility checks against Mainnet settings before release; Shasta is not a substitute for Mainnet validation.
 
-### 3. Legal and distribution review
+## Required before any deployment
+
+- [ ] Confirm all six allocation wallet addresses, ownership, custody, and operational purpose.
+- [ ] Confirm whether immediate, unlocked allocation to each wallet is acceptable. If vesting is required, design and independently review the vesting contracts before deployment.
 - [ ] Obtain qualified Turkish legal advice on token classification, issuer obligations, public communications, initial distribution/sale, tax and the proposed trading route.
-- [ ] Do not operate an exchange, broker, custody service, order book or customer-fund collection flow without the required authorization.
-- [ ] If seeking a centralized-platform listing, apply directly to a platform whose current authorization/status has been checked against official SPK information.
-- [ ] Do not describe a platform's temporary activity-list status as a full operating authorization.
-- [ ] Do not treat a decentralized liquidity pool as a regulatory workaround.
+- [ ] Select a trading venue only after legal and technical review; obtain its current integration requirements and fees.
+- [ ] If using a liquidity pool, determine the pair, initial liquidity amount, LP-token custody/lock policy and risk disclosures. A pool does not guarantee buyers, volume, price stability or profit.
 
-### 4. Market access and liquidity
-- [ ] Select the intended first trading venue only after legal and technical review.
-- [ ] Obtain the venue's written token-integration requirements, fees, custody requirements and review process.
-- [ ] Prepare a factual listing pack: verified contract address, source verification, tokenomics, allocation wallet disclosures, risk disclosures, project contacts, security review and operational plan.
-- [ ] Decide whether a liquidity pool is appropriate, and document the pair, initial liquidity amount, ownership/control, LP-token handling, lock policy and risk disclosures.
-- [ ] Never claim that a pool or listing guarantees buyers, volume, price stability or profit.
-
-## Non-negotiable safeguards
+## Operational safeguards
 
 - Never request, store or share seed phrases or private keys.
 - Never reuse a testnet key as a production custody key.
-- Do not publish a mainnet contract address until the deployment transaction and explorer record are independently verified.
+- The Shasta deployment script is testnet-only and must never be repurposed as a Mainnet deployment command.
+- Do not publish a contract address until its deployment transaction and explorer record are independently verified.
 - Do not accept payment for testnet MAVR.
-- Do not promise a listing, price, return, liquidity or buyer demand.
 - Mainnet deployment, token transfers, token sale, and liquidity funding each require separate explicit approval from the project owner.
 
 ## Release status
 
-**Not ready for mainnet deployment.** The most important blocker is that the current contract constructor assigns all 150M MAVR to a single wallet, while the agreed allocation framework has not yet been implemented as separate on-chain controls. Resolve distribution, technical compatibility, independent security review and legal review before any mainnet release.
+**Not ready for Mainnet.** This candidate resolves the single-wallet versus six-allocation mismatch in code, but it has not yet been compiled, tested, deployed to Shasta, independently reviewed, or legally cleared. The six public wallet addresses are also not yet supplied/confirmed. No deployment has been performed.
