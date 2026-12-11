@@ -49,6 +49,7 @@ This is a source-level review only. It is not a formal audit, proof of safe depl
 - GitHub Actions runs this read-only Mainnet preflight after compiling the TRON artifact, using only the public addresses in `.env.example`; it does not require a private key and does not broadcast a transaction.
 - Run locally after installing dependencies and copying `.env.example` to `.env`: `npm run preflight:mainnet`.
 - A CI preflight pass confirms only RPC reachability, the current block/balance read, address format/distinctness, and artifact/constructor shape. It is not an audit, legal clearance, wallet-ownership proof, deployment, or final Energy quote.
+- Last automated check: GitHub Actions run `48866209597` passed on 11 December 2026. It read Mainnet block `88781747`, validated the six distinct addresses and compiled constructor, and reported the founder/deployer balance as `0.000000 TRX`. This is a timestamped check, not a permanent balance guarantee. No transaction was created, signed, or broadcast.
 
 ## 4. Mandatory gates before mainnet
 
