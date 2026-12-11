@@ -13,7 +13,7 @@
 
 | Allocation | Share | MAVR amount | Intended purpose |
 |---|---:|---:|---|
-| Founder | 25% | 37,500,000 | Long-term founder contribution, subject to vesting |
+| Founder | 25% | 37,500,000 | Founder allocation; fully unlocked, no mandatory lock |
 | Community & ecosystem | 25% | 37,500,000 | User growth, ecosystem grants, documented community incentives and adoption programs |
 | Treasury reserve | 15% | 22,500,000 | Long-term operating reserve, security, infrastructure and unforeseen project needs |
 | Protocol development | 15% | 22,500,000 | Core network engineering, maintenance, integrations, testing and security work |
@@ -23,11 +23,11 @@
 
 The current allocation decision is 25% founder and 25% community (37,500,000 MAVR each). The remaining 50% is assigned to treasury, protocol development, liquidity and strategic partnerships. This supersedes the earlier 20% founder / 30% community proposal. The allocation is the approved planning baseline; it has not yet been implemented on-chain.
 
-## 2. Proposed release and control rules
+## 2. Release and control framework
 
 The founder's unlocked status is part of the current decision. Other controls below are implementation proposals, not existing on-chain locks.
 
-- **Founder — 37.5M:** Proposed fully unlocked allocation from the outset. The founder may transfer, sell or otherwise use these tokens at their discretion. No founder vesting schedule or mandatory lock is proposed. This unrestricted status must be clearly disclosed to the community.
+- **Founder — 37.5M:** Fully unlocked allocation from the outset. The founder may transfer, sell or otherwise use these tokens at their discretion. No founder vesting schedule or mandatory lock is proposed. This unrestricted status must be clearly disclosed to the community.
 - **Community & ecosystem — 37.5M:** Release gradually over 60 months. Use controlled, staged community programs. Keep internal campaign tactics and unreleased roadmap details confidential, while disclosing material token distributions and any information required by law.
 - **Treasury — 22.5M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Use a documented multisignature policy and appropriate public disclosures for material movements. Do not treat the full allocation as immediately spendable.
 - **Protocol development — 22.5M:** Proposed 12-month cliff followed by 36 months of linear vesting. Payments to contributors should be tied to documented work or milestones.
