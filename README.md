@@ -8,33 +8,50 @@ Repository: https://github.com/mtaskentt/mavrion
 
 MAVRION NETWORK is an early-stage Web3 project focused on blockchain information, network tools, token research, wallet utilities and transparent on-chain data.
 
-## MAVR token prototype — TRON Shasta testnet only
+## MAVR token — current development status
 
-| Field | Current value |
+| Field | Current candidate |
 |---|---|
 | Token name | MAVRION |
 | Symbol | MAVR |
-| Network | TRON Shasta testnet |
-| Standard | TRC-20-compatible prototype |
+| Network target | TRON |
+| Standard | TRC-20-compatible |
 | Fixed total supply | 150,000,000 MAVR |
 | Decimals | 18 |
-| Testnet contract | `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg` |
-| Initial recipient / founder wallet | `TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o` |
-| Deployer wallet | `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw` |
+| Contract source | `contracts/MAVR.sol` on the candidate branch |
+| Deployment status of this six-allocation candidate | NOT DEPLOYED |
 
-### Important status disclosure
+The current candidate mints the full fixed supply once in its constructor across six distinct recipient wallets:
 
-The contract above is deployed on **TRON Shasta testnet**, not TRON Mainnet. Testnet tokens have no promised or implied monetary value. There is no mainnet MAVR contract, public token sale, exchange listing, or liquidity pool being claimed. No investment return or token price is promised.
+| Allocation | Share | MAVR |
+|---|---:|---:|
+| Founder | 25% | 37,500,000 |
+| Community & ecosystem | 25% | 37,500,000 |
+| Treasury | 15% | 22,500,000 |
+| Protocol development | 15% | 22,500,000 |
+| Liquidity & market operations | 15% | 22,500,000 |
+| Strategic partnerships | 5% | 7,500,000 |
+| **Total** | **100%** | **150,000,000** |
 
-The published Solidity source defines a fixed 150,000,000 supply created once in the constructor and assigned to the founder wallet. There is no public or owner-controlled mint function. The contract has not been independently audited. Token utility, public distribution and any future mainnet deployment remain subject to technical, legal and funding review.
+All six allocations are immediately transferable in the current candidate. The contract does not implement vesting or time locks. It has no public mint, owner/admin, pause, blacklist or upgrade function. The current candidate has not been independently audited.
 
-## Official on-chain and source links
+## Earlier Shasta testnet record — separate from the current candidate
 
+The repository's earlier project records identify this Shasta testnet contract:
+
+- Recorded testnet contract: `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg`
+- Recorded founder wallet: `TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o`
+- Recorded deployer wallet: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
 - [Shasta contract overview](https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg)
 - [Shasta contract source / interaction page](https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg/code)
-- [Founder wallet on Shasta](https://shasta.tronscan.org/#/address/TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o)
-- [MAVR Solidity source](https://github.com/mtaskentt/mavrion/blob/main/contracts/MAVR.sol)
-- [TRON Shasta network documentation](https://developers.tron.network/docs/networks)
+
+This is an earlier testnet record and must not be confused with the current six-allocation candidate. The current candidate has a different constructor and allocation design and has **not** been deployed. The earlier record is not being represented here as the current candidate's verified bytecode.
+
+## Important status disclosure
+
+There is no claimed MAVR Mainnet contract, public token sale, exchange listing, or liquidity pool. Shasta testnet tokens have no promised or implied monetary value. No investment return or token price is promised.
+
+A future Mainnet deployment is blocked pending reproducible build verification, independent smart-contract security review, wallet custody checks, Turkish legal review, deployment funding and explicit project-owner approval. Testnet balances do not migrate automatically to Mainnet.
 
 ## Project documentation
 
