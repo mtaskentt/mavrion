@@ -100,9 +100,10 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 - [ ] Confirm the receipt reports successful execution.
 - [ ] Confirm contract bytecode exists at the resulting address.
 - [ ] Verify source code on TRONSCAN using the exact compiler and settings.
-- [ ] Read and record `name`, `symbol`, `decimals`, `totalSupply` and founder `balanceOf`.
+- [ ] Read and record `name`, `symbol`, `decimals` and `totalSupply`.
+- [ ] Read and record `balanceOf` for each of the six constructor wallets; confirm the exact allocation amounts: 37.5M, 37.5M, 22.5M, 22.5M, 22.5M and 7.5M MAVR.
 - [ ] Confirm the total supply equals exactly 150,000,000 × 10^18 base units.
-- [ ] Confirm the intended founder balance and allocation schedule.
+- [ ] Confirm all six intended wallet balances and the complete allocation schedule.
 - [ ] Publish the mainnet address only after all checks pass.
 
 ## 4. Mainnet deployment configuration — values to confirm
@@ -115,7 +116,7 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 | Symbol | MAVR |
 | Decimals | 18 |
 | Fixed supply | 150,000,000 MAVR |
-| Constructor arguments | Six independently verified allocation wallet addresses |
+| Constructor arguments | Six independently verified allocation wallet addresses, checked in the exact role order |
 | Solidity compiler | 0.8.31, subject to reproducible build validation |
 | Optimizer | Must match the final verified build |
 | EVM version | Must match the final verified build |
