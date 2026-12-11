@@ -1,7 +1,7 @@
 module.exports = {
   compilers: {
     solc: {
-      version: "0.8.33",
+      version: "0.8.31",
       settings: {
         optimizer: {
           enabled: true,
