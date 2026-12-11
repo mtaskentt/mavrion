@@ -27,7 +27,7 @@ The founder and community allocations are now proposed at equal 25% shares each 
 
 These are proposed safeguards, not existing on-chain locks.
 
-- **Founder — 37.5M:** Proposed 12-month cliff followed by 36 months of linear vesting. Use a dedicated, publicly disclosed vesting wallet or enforceable vesting contract; avoid discretionary early unlocks. The founder allocation is meaningful but not immediately liquid in full.
+- **Founder — 37.5M:** Proposed fully unlocked allocation from the outset. The founder may transfer, sell or otherwise use these tokens at their discretion. No founder vesting schedule or mandatory lock is proposed. This unrestricted status must be clearly disclosed to the community.
 - **Community & ecosystem — 37.5M:** Release gradually over 60 months. Publish each program's purpose, eligibility, amount, recipient criteria and transaction references. Avoid a large unrestricted launch distribution.
 - **Treasury — 22.5M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Publish wallet address, signer policy and every material outflow. Do not treat the full allocation as immediately spendable.
 - **Protocol development — 22.5M:** Proposed 12-month cliff followed by 36 months of linear vesting. Payments to contributors should be tied to documented work or milestones.
@@ -60,7 +60,7 @@ Before a mainnet release, the project must decide whether to deploy with a caref
 ## 5. Approval gates before implementation
 
 - [ ] Project owner approves or revises all six allocation percentages and amounts.
-- [ ] Vesting start date, cliff definitions and release frequency are specified.
+- [ ] Confirm the founder allocation is fully unlocked and disclose this clearly; no founder vesting schedule applies.
 - [ ] Treasury multisig signers and threshold are selected securely.
 - [ ] Allocation wallet addresses are created and independently checked.
 - [ ] Contract architecture supports the intended custody and vesting model.
