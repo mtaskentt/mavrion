@@ -57,6 +57,7 @@ A future Mainnet deployment is blocked pending reproducible build verification, 
 
 - [Sponsor brief](docs/MAVRION-SPONSOR-BRIEF.md)
 - [TRON Builders League application draft](docs/TRON-BUILDERS-LEAGUE-APPLICATION-DRAFT.md)
+- [Android-only Shasta workflow](docs/ANDROID-SHASTA-WORKFLOW.md)
 - [Shasta test deployment runbook](docs/SHASTA-TEST-DEPLOYMENT-RUNBOOK.md)
 - [Mainnet launch readiness plan](docs/MAVRION-MAINNET-LAUNCH-PLAN.md)
 - [Initial paid service offers](docs/INITIAL-PAID-SERVICES.md)
