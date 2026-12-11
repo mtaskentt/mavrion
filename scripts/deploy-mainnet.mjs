@@ -5,9 +5,10 @@ const MAINNET_RPC = "https://api.trongrid.io";
 const BROADCAST_FLAG = "--broadcast";
 const REQUIRED_CONFIRMATION = "DEPLOY_MAVR_TO_TRON_MAINNET";
 
-const privateKey = process.env.TRON_PRIVATE_KEY;
+const privateKey = process.env.TRON_PRIVATE_KEY?.trim();
 const confirmation = process.env.MAVR_MAINNET_CONFIRM;
 const shouldBroadcast = process.argv.includes(BROADCAST_FLAG);
+const deployer = process.env.MAVR_DEPLOYER_ADDRESS?.trim();
 
 const walletEnv = {
   founder: process.env.MAVR_FOUNDER_WALLET,
@@ -18,8 +19,12 @@ const walletEnv = {
   strategic: process.env.MAVR_STRATEGIC_WALLET
 };
 
-if (!/^[0-9a-fA-F]{64}$/.test(privateKey ?? "")) {
-  throw new Error("TRON_PRIVATE_KEY must be supplied locally. Never put it in chat, GitHub, or a committed file.");
+const tronWeb = new TronWeb({ fullHost: MAINNET_RPC });
+if (!deployer || !tronWeb.isAddress(deployer)) {
+  throw new Error("Set MAVR_DEPLOYER_ADDRESS to the public TRON address that will deploy the contract.");
+}
+if (shouldBroadcast && !/^[0-9a-fA-F]{64}$/.test(privateKey ?? "")) {
+  throw new Error("Broadcast requires TRON_PRIVATE_KEY locally. Never put it in chat, GitHub, or a committed file.");
 }
 if (shouldBroadcast && confirmation !== REQUIRED_CONFIRMATION) {
   throw new Error("Mainnet broadcast blocked. Set MAVR_MAINNET_CONFIRM=DEPLOY_MAVR_TO_TRON_MAINNET locally and pass --broadcast only after independent audit, legal clearance, and explicit owner approval.");
@@ -28,30 +33,37 @@ if (shouldBroadcast && confirmation !== REQUIRED_CONFIRMATION) {
 const missing = Object.entries(walletEnv).filter(([, value]) => !value).map(([name]) => name);
 if (missing.length) throw new Error("Missing allocation addresses: " + missing.join(", "));
 
-const tronWeb = new TronWeb({ fullHost: MAINNET_RPC, privateKey });
-const deployer = tronWeb.address.fromPrivateKey(privateKey);
-if (!deployer) throw new Error("Could not derive deployer address from local key.");
-
 const wallets = Object.values(walletEnv);
 const normalized = wallets.map((address, index) => {
   if (!tronWeb.isAddress(address)) throw new Error(Object.keys(walletEnv)[index] + " wallet is not a valid TRON address.");
   return tronWeb.address.toHex(address);
 });
-if (new Set(normalized).size !== normalized.length) throw new Error("All six allocation wallets must be distinct.");
+if (new Set(normalized).size !== wallets.length) throw new Error("All six allocation wallets must be distinct.");
+if (tronWeb.address.toHex(wallets[0]) !== tronWeb.address.toHex(deployer)) {
+  throw new Error("MAVR_DEPLOYER_ADDRESS must match MAVR_FOUNDER_WALLET for this launch configuration.");
+}
+
+if (privateKey) {
+  const derived = tronWeb.address.fromPrivateKey(privateKey);
+  if (!derived || tronWeb.address.toHex(derived) !== tronWeb.address.toHex(deployer)) {
+    throw new Error("The locally supplied private key does not match MAVR_DEPLOYER_ADDRESS.");
+  }
+}
+if (shouldBroadcast) tronWeb.setPrivateKey(privateKey);
 
 const artifactPath = new URL("../build/contracts/MAVR.json", import.meta.url);
 const artifact = JSON.parse(await readFile(artifactPath, "utf8"));
 if (!Array.isArray(artifact.abi) || !/^(0x)?[0-9a-fA-F]+$/.test(artifact.bytecode ?? "")) {
   throw new Error("Missing compiled MAVR artifact. Run npm run compile:tron first.");
 }
+const constructor = artifact.abi.find((item) => item.type === "constructor");
+if (!constructor || constructor.inputs?.length !== 6 || constructor.inputs.some((input) => input.type !== "address")) {
+  throw new Error("Compiled constructor does not match the six-address allocation design.");
+}
 
-const [nodeInfo, balanceSun] = await Promise.all([
-  tronWeb.trx.getNodeInfo(),
-  tronWeb.trx.getBalance(deployer)
-]);
-if (!nodeInfo) throw new Error("Could not identify the TRON Mainnet node.");
+const balanceSun = await tronWeb.trx.getBalance(deployer);
 const balance = BigInt(balanceSun.toString());
-if (balance === 0n) throw new Error("Mainnet deployer has zero TRX.");
+if (shouldBroadcast && balance === 0n) throw new Error("Mainnet deployer has zero TRX; broadcast stopped.");
 const balanceTrx = Number(balance) / 1_000_000;
 
 console.log("MAVRION MAINNET DEPLOYMENT");
@@ -74,7 +86,7 @@ const transaction = await tronWeb.transactionBuilder.createSmartContract(
 );
 
 if (!shouldBroadcast) {
-  console.log("PREVIEW ONLY — no transaction signed or broadcast.");
+  console.log("PREVIEW ONLY — no private key required; no transaction signed or broadcast.");
   console.log("Unsigned deployment transaction:");
   console.log(JSON.stringify(transaction));
   console.log("Review the transaction and current Energy/Bandwidth cost before any Mainnet deployment.");
