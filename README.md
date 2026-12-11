@@ -35,17 +35,17 @@ The current candidate mints the full fixed supply once in its constructor across
 
 All six allocations are immediately transferable in the current candidate. The contract does not implement vesting or time locks. It has no public mint, owner/admin, pause, blacklist or upgrade function. The current candidate has not been independently audited.
 
-## Earlier Shasta testnet record — separate from the current candidate
+## Latest Shasta testnet deployment record — not Mainnet
 
-The repository's earlier project records identify this Shasta testnet contract:
+Project records for the latest Shasta test deployment:
 
-- Recorded testnet contract: `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg`
-- Recorded founder wallet: `TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o`
-- Recorded deployer wallet: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
-- [Shasta contract overview](https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg)
-- [Shasta contract source / interaction page](https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg/code)
+- Shasta contract: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj`
+- Deployment transaction: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`
+- Founder / deployer wallet recorded for the current launch configuration: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
+- [Shasta contract and source page](https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj/code)
+- [Shasta deployment transaction](https://shasta.tronscan.org/transaction/7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa)
 
-This is an earlier testnet record and must not be confused with the current six-allocation candidate. The current candidate has a different constructor and allocation design and has **not** been deployed. The earlier record is not being represented here as the current candidate's verified bytecode.
+The transaction was recorded as successful on Shasta. This is a testnet deployment only; Shasta tokens have no promised or implied monetary value. The Mainnet deployment must be created separately, and testnet balances do not migrate. The exact correspondence between the deployed testnet bytecode and the frozen production source must be confirmed during the final reproducible-build review.
 
 ## Important status disclosure
 
