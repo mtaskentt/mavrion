@@ -6,7 +6,8 @@
   "scripts": {
     "compile:tron": "tronbox compile",
     "test": "forge test -vvv",
-    "deploy:shasta": "npm run compile:tron && node --env-file=.env scripts/deploy-shasta.mjs"
+    "deploy:shasta": "npm run compile:tron && node --env-file=.env scripts/deploy-shasta.mjs",
+    "preflight:shasta": "npm run compile:tron && node --env-file=.env scripts/preflight-shasta.mjs"
   },
   "devDependencies": {
     "tronbox": "4.11.0"
