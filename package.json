@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "tronbox": "4.11.0",
-    "solc": "0.8.20"
+    "solc": "0.8.33"
   },
   "dependencies": {
     "tronweb": "6.5.2"
