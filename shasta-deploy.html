@@ -39,8 +39,8 @@ async function compileInWorker(source){
   const workerCode = `
     self.onmessage = async (event) => {
       try {
-        importScripts("https://binaries.soliditylang.org/bin/soljson-v0.8.20+commit.a1b79de6.js");
-        const wrapperModule = await import("https://esm.sh/solc@0.8.20/wrapper?bundle");
+        importScripts("https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.33+commit.b6af945a.js");
+        const wrapperModule = await import("https://esm.sh/solc@0.8.33/wrapper?bundle");
         const wrapper = wrapperModule.default || wrapperModule;
         const solc = wrapper(self.Module);
         const input = {
@@ -83,12 +83,12 @@ async function connectAndCompile(){
     const response = await fetch(SOURCE_URL, {cache:"no-store"});
     if (!response.ok) throw new Error("GitHub kaynak dosyası alınamadı: HTTP " + response.status);
     const source = await response.text();
-    if (!source.includes("pragma solidity 0.8.20;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVR.sol dosyası değil.");
-    status("Source loaded. Compiling Solidity 0.8.20 in a background worker…");
+    if (!source.includes("pragma solidity 0.8.33;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVR.sol dosyası değil.");
+    status("Source loaded. Compiling TRON Solidity 0.8.33 in a background worker…");
     const compiled = await compileInWorker(source);
     artifact = {abi:compiled.abi,bytecode:compiled.bytecode};
 
-    $("details").textContent = "Compiler: " + compiled.version + " · Source: GitHub main · Contract: MAVR";
+    $("details").textContent = "Compiler: " + compiled.version + " (TRON build 0.8.33)" + " · Source: GitHub main · Contract: MAVR";
     $("deploy").disabled = false;
     status("Compilation successful. No transaction has been sent. Review the deploy button before continuing.");
   } catch(e){ status("ERROR: " + (e?.message || String(e))); }
