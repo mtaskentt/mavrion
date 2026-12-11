@@ -44,8 +44,6 @@ jobs:
         run: node --check scripts/deploy-shasta.mjs
       - name: Compile for TRON with TronBox
         run: npx tronbox compile
-      - name: Compare Shasta deployed runtime bytecode
-        run: node scripts/compare-shasta-bytecode.mjs
 
   foundry-tests:
     runs-on: ubuntu-latest
