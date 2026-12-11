@@ -40,8 +40,10 @@ jobs:
         run: |
           npm audit --json > npm-audit.json || true
           node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,direct:v.isDirect,range:v.range,fix:v.fixAvailable,via:v.via}))'
-      - name: Check Shasta deployment script syntax
-        run: node --check scripts/deploy-shasta.mjs
+      - name: Check Shasta deployment scripts syntax
+        run: |
+          node --check scripts/deploy-shasta.mjs
+          node --check scripts/preflight-shasta.mjs
       - name: Compile for TRON with TronBox
         run: npx tronbox compile
 
