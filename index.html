@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAVRION NETWORK | MAVR Token & TRON Web3 Tools</title>
-<meta name="description" content="MAVRION NETWORK is an early-stage Web3 project. MAVR is a fixed-supply TRC-20 token deployed on TRON Shasta testnet for testing. Mainnet launch, liquidity and public trading are not yet live.">
+<meta name="description" content="MAVRION NETWORK: MAVR fixed-supply TRON Shasta testnet prototype, Mainnet deployment preparation and SunSwap liquidity launch status. Mainnet and trading are not live.">
 <meta name="theme-color" content="#050914">
 <link rel="icon" type="image/webp" href="./file_00000000e04481f4a962823da07d392e.webp">
 <meta name="robots" content="index, follow">
@@ -553,6 +553,18 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
   .roadmap-item{gap:12px}
 }
 
+
+/* Mainnet and SunSwap launch status */
+.launch-status{background:linear-gradient(180deg,#050914,#071326)}
+.launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px}
+.launch-card{padding:30px;border:1px solid rgba(126,174,226,.2);border-radius:18px;background:linear-gradient(145deg,#0c1b30,#050d1a)}
+.launch-card h3{font-size:21px;margin:12px 0}
+.launch-card p,.launch-card li{color:var(--muted);font-size:13px;line-height:1.85}
+.launch-pill{display:inline-block;padding:7px 12px;border-radius:30px;border:1px solid rgba(255,184,77,.35);color:#ffd18a;background:rgba(255,184,77,.07);font-size:10px;font-weight:900;letter-spacing:1px}
+.launch-list{padding-left:18px;margin-top:18px;display:grid;gap:8px}
+.launch-note{margin-top:24px;padding:20px;border:1px solid rgba(57,168,255,.2);border-radius:12px;background:rgba(38,156,255,.06);color:#b7cbe2;font-size:12px;line-height:1.8}
+@media(max-width:700px){.launch-grid{grid-template-columns:1fr}.launch-card{padding:24px}}
+
 </style>
 
 
@@ -595,6 +607,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
       <a href="#token">TOKEN</a>
       <a href="#allocation">ALLOCATION</a>
       <a href="#network">NETWORK</a>
+      <a href="#launch-status">LAUNCH STATUS</a>
       <a href="#roadmap">ROADMAP</a>
       <a href="#community">COMMUNITY</a>
     </nav>
@@ -734,6 +747,46 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
       <article class="card"><h3>Contact</h3><p>Official project contact for ecosystem and partnership enquiries.</p><a href="mailto:mavrionnetwork@gmail.com">MAVRIONNETWORK@GMAIL.COM →</a></article>
     </div>
     <p class="disclaimer">Transparency note: The testnet contract address is not a mainnet contract address. Testnet tokens have no promised or implied monetary value. The contract has not been independently audited. Token utility, public distribution, and any future mainnet deployment remain subject to technical, legal, and funding review. This website does not constitute an offer to sell or a solicitation to invest.</p>
+  </div>
+</section>
+
+
+<section id="launch-status" class="launch-status">
+  <div class="container">
+    <div class="section-label">MAINNET &amp; SUNSWAP LAUNCH STATUS</div>
+    <h2 class="section-title">Prepared for the Next Stage. Not Live Yet.</h2>
+    <p class="section-text">MAVRION has completed its Shasta testnet prototype and prepared the Mainnet deployment workflow. The project is currently at the pre-launch stage. The following status separates completed preparation from actions that still require funding, network resources and wallet authorization.</p>
+    <div class="launch-grid">
+      <article class="launch-card">
+        <span class="launch-pill">PRE-MAINNET · AWAITING RESOURCES</span>
+        <h3>TRON Mainnet</h3>
+        <p><strong>Preparation completed:</strong> fixed-supply token source, six-wallet allocation design, deployment script and read-only preflight checks are prepared in the public repository.</p>
+        <ul class="launch-list">
+          <li>Shasta testnet prototype: deployed.</li>
+          <li>Mainnet deployment: not yet broadcast.</li>
+          <li>Mainnet contract address: not yet created.</li>
+          <li>Next gate: confirm deployment cost and available TRX or Energy/Bandwidth, then authorize deployment from the founder wallet.</li>
+        </ul>
+      </article>
+      <article class="launch-card">
+        <span class="launch-pill">POOL NOT CREATED · NOT TRADING</span>
+        <h3>SunSwap Liquidity</h3>
+        <p><strong>Preparation completed:</strong> the MAVR/TRX liquidity launch sequence and documentation are prepared. No live pool or market is being represented.</p>
+        <ul class="launch-list">
+          <li>Mainnet MAVR contract: required first.</li>
+          <li>TronScan token review/approval: pending after deployment.</li>
+          <li>MAVR/TRX pool: not created.</li>
+          <li>TRX and MAVR liquidity: not deposited.</li>
+          <li>Public trading and market price: not live.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="launch-note"><strong>Important:</strong> The Shasta testnet contract is separate from the future Mainnet contract and will not be migrated as the same address. A Mainnet deployment requires a new contract. SunSwap pool creation and public trading require additional approvals, wallet-signed transactions and real liquidity. No launch date, token price or investment return is promised.</div>
+    <div class="hero-buttons" style="margin-top:24px;flex-wrap:wrap">
+      <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/blob/main/docs/MAVRION-MAINNET-LAUNCH-PLAN.md" target="_blank" rel="noopener noreferrer">MAINNET LAUNCH PLAN</a>
+      <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/blob/main/docs/SUNSWAP-LIQUIDITY-READY.md" target="_blank" rel="noopener noreferrer">SUNSWAP LIQUIDITY PLAN</a>
+      <a class="btn btn-primary" href="https://github.com/mtaskentt/mavrion" target="_blank" rel="noopener noreferrer">VIEW PROJECT REPOSITORY</a>
+    </div>
   </div>
 </section>
 
