@@ -1,38 +1,57 @@
 import fs from "node:fs";
+import solc from "solc";
 import { TronWeb } from "tronweb";
 
 const CONTRACT = "TH9T7zTM4frFHSTVYprr4hiSR13bFmr8Qw";
+const FOUNDER = "TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o";
 const HOST = "https://api.shasta.trongrid.io";
-const artifact = JSON.parse(fs.readFileSync("build/contracts/MAVR.json", "utf8"));
-const strip = (v) => (v || "").replace(/^0x/, "").toLowerCase();
-const creation = strip(artifact.bytecode || artifact.evm?.bytecode?.object);
-const runtime = strip(artifact.deployedBytecode || artifact.evm?.deployedBytecode?.object);
+const source = fs.readFileSync("contracts/MAVR.sol", "utf8");
+const input = {
+  language: "Solidity",
+  sources: { "MAVR.sol": { content: source } },
+  settings: {
+    optimizer: { enabled: true, runs: 200 },
+    evmVersion: "istanbul",
+    outputSelection: { "*": { "*": ["abi", "evm.bytecode.object"] } }
+  }
+};
+const output = JSON.parse(solc.compile(JSON.stringify(input)));
+const errors = (output.errors || []).filter((x) => x.severity === "error");
+if (errors.length) throw new Error(errors.map((x) => x.formattedMessage).join("\n"));
+const compiled = output.contracts?.["MAVR.sol"]?.MAVR?.evm?.bytecode?.object;
+if (!compiled) throw new Error("Upstream solc produced no MAVR creation bytecode.");
+
 const tronWeb = new TronWeb({ fullHost: HOST });
-const value = tronWeb.address.toHex(CONTRACT).replace(/^0x/, "");
+const founderHex = tronWeb.address.toHex(FOUNDER).replace(/^41/, "").toLowerCase();
+const expectedArgs = founderHex.padStart(64, "0");
+const addressHex = tronWeb.address.toHex(CONTRACT).replace(/^0x/, "");
 const response = await fetch(`${HOST}/wallet/getcontract`, {
   method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ value })
+  body: JSON.stringify({ value: addressHex })
 });
 if (!response.ok) throw new Error(`Shasta RPC HTTP ${response.status}`);
 const contract = await response.json();
-const chain = strip(contract.bytecode);
-let common = 0;
-while (common < Math.min(creation.length, chain.length) && creation[common] === chain[common]) common++;
+const chain = (contract.bytecode || "").replace(/^0x/, "").toLowerCase();
+const creation = compiled.toLowerCase();
+const constructorArgsPresent = chain.endsWith(expectedArgs);
+const chainCreation = constructorArgsPresent ? chain.slice(0, -64) : chain;
+const common = (() => {
+  let i = 0;
+  while (i < Math.min(creation.length, chainCreation.length) && creation[i] === chainCreation[i]) i++;
+  return i;
+})();
 const report = {
   contract: CONTRACT,
-  compiler: artifact.compiler?.version || "unknown",
-  creationBytecodeLength: creation.length,
-  chainBytecodeLength: chain.length,
-  runtimeBytecodeLength: runtime.length,
-  exactCreationMatch: chain === creation,
-  chainStartsWithCreation: chain.startsWith(creation),
-  creationStartsWithChain: creation.startsWith(chain),
+  compiler: solc.version(),
+  settings: "optimizer=200; evmVersion=istanbul",
+  sourceFile: "contracts/MAVR.sol",
+  compiledCreationLength: creation.length,
+  onChainCreationLengthWithoutArgs: chainCreation.length,
+  constructorArgsMatchFounder: constructorArgsPresent,
+  exactCreationBytecodeMatch: chainCreation === creation,
   commonPrefixCharacters: common,
   firstDifferenceAtByte: Math.floor(common / 2),
-  chainTail: chain.slice(-160),
-  artifactCreationTail: creation.slice(-160),
-  chainHead: chain.slice(0, 100),
-  artifactCreationHead: creation.slice(0, 100),
-  codeHash: contract.code_hash || null
+  chainCodeHash: contract.code_hash || null
 };
 console.log(JSON.stringify(report, null, 2));
+if (!report.constructorArgsMatchFounder || !report.exactCreationBytecodeMatch) process.exitCode = 1;
