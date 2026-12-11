@@ -9,27 +9,29 @@
 
 > This document proposes an initial allocation framework for discussion and technical planning. It does not create legal rights, transfer tokens, reserve liquidity, promise returns, or authorize a sale. Percentages and schedules require explicit project-owner approval before implementation.
 
-## 1. Proposed allocation
+## 1. Proposed allocation — revised founder share
 
 | Allocation | Share | MAVR amount | Intended purpose |
 |---|---:|---:|---|
-| Community & ecosystem | 35% | 52,500,000 | User growth, ecosystem grants, documented community incentives and adoption programs |
-| Treasury reserve | 20% | 30,000,000 | Long-term operating reserve, security, infrastructure and unforeseen project needs |
+| Founder | 20% | 30,000,000 | Long-term founder contribution, subject to vesting |
+| Community & ecosystem | 30% | 45,000,000 | User growth, ecosystem grants, documented community incentives and adoption programs |
+| Treasury reserve | 15% | 22,500,000 | Long-term operating reserve, security, infrastructure and unforeseen project needs |
 | Protocol development | 15% | 22,500,000 | Core network engineering, maintenance, integrations, testing and security work |
 | Liquidity & market operations | 15% | 22,500,000 | Potential future liquidity provisioning and exchange-related operational needs, subject to legal and market readiness |
-| Founder | 10% | 15,000,000 | Long-term founder contribution, subject to vesting |
 | Strategic partnerships | 5% | 7,500,000 | Milestone-based ecosystem integrations and strategic contributors |
 | **Total** | **100%** | **150,000,000** | |
+
+The founder allocation has been raised from the earlier 10% draft to 20% (an increase of 15,000,000 MAVR). The community and treasury portions have been adjusted to keep the total supply fixed at 150,000,000 MAVR. This is a proposal, not a confirmed final allocation.
 
 ## 2. Proposed release and control rules
 
 These are proposed safeguards, not existing on-chain locks.
 
-- **Community & ecosystem — 52.5M:** Release gradually over 60 months. Publish each program's purpose, eligibility, amount, recipient criteria and transaction references. Avoid a large unrestricted launch distribution.
-- **Treasury — 30M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Publish wallet address, signer policy and every material outflow. Do not treat the full allocation as immediately spendable.
+- **Founder — 30M:** Proposed 12-month cliff followed by 36 months of linear vesting. Use a dedicated, publicly disclosed vesting wallet or enforceable vesting contract; avoid discretionary early unlocks. The founder allocation is meaningful but not immediately liquid in full.
+- **Community & ecosystem — 45M:** Release gradually over 60 months. Publish each program's purpose, eligibility, amount, recipient criteria and transaction references. Avoid a large unrestricted launch distribution.
+- **Treasury — 22.5M:** Hold under a project-controlled multisignature wallet (proposed threshold: 3 of 5 independent signers). Publish wallet address, signer policy and every material outflow. Do not treat the full allocation as immediately spendable.
 - **Protocol development — 22.5M:** Proposed 12-month cliff followed by 36 months of linear vesting. Payments to contributors should be tied to documented work or milestones.
 - **Liquidity & market operations — 22.5M:** Keep segregated from treasury and founder funds. Do not deploy before legal review, market design, security review and a public liquidity policy. Any lock, unlock, market-maker arrangement or inventory movement must be disclosed. This allocation is not a promise of exchange listing or price support.
-- **Founder — 15M:** Proposed 12-month cliff followed by 36 months of linear vesting. Use a dedicated, publicly disclosed vesting wallet or enforceable vesting contract; avoid discretionary early unlocks.
 - **Strategic partnerships — 7.5M:** Proposed 12-month cliff followed by 24 months of milestone-based vesting. Publish recipient, purpose, agreement summary and release conditions where legally permissible.
 
 ## 3. Distribution principles
