@@ -51,4 +51,4 @@ All six recipient addresses are constructor inputs and must be non-zero and dist
 
 ## Release status
 
-**Not ready for Mainnet.** This candidate resolves the single-wallet versus six-allocation mismatch in code, but it has not yet been compiled, tested, deployed to Shasta, independently reviewed, or legally cleared. The six public wallet addresses are also not yet supplied/confirmed. No deployment has been performed.
+**Not ready for Mainnet.** This candidate resolves the single-wallet versus six-allocation mismatch in code, but it has not yet been compiled, tested, deployed to Shasta, independently reviewed, or legally cleared. The six intended public allocation addresses were supplied by the project owner and are kept out of the repository. Their TRON address formats and distinctness were checked; ownership, custody, and authority for each wallet have not been independently proven and must be verified before deployment. No deployment has been performed.
