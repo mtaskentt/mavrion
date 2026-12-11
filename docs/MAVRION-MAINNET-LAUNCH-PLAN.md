@@ -7,11 +7,11 @@
 ## 1. Current deployment facts
 
 - Network: TRON Shasta testnet
-- Test contract: `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg`
+- Test contract: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj`
 - Token: MAVRION (MAVR)
 - Intended fixed supply: 150,000,000 × 10^18 base units
 - Decimals: 18
-- Founder address configured in the constructor: `TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o`
+- Founder address configured in the constructor: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
 - Deployer address used by the Shasta deployment page: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
 
 The Shasta contract is not the TRON Mainnet token. Mainnet deployment creates a separate contract address and a separate token instance. Testnet balances do not migrate automatically.
@@ -41,7 +41,7 @@ Recorded properties in the source:
 
 This is a source-level review only. It is not a formal audit, proof of safe deployment, or proof that the deployed bytecode exactly matches the current default-branch source.
 
-## 3. Mandatory gates before mainnet
+## 3. No-funds preparation already added to the repository\n\n- `scripts/preflight-mainnet.mjs` performs a read-only check against the TRON Mainnet endpoint.\n- It checks the public deployer address, six distinct allocation addresses, compiled MAVR artifact, and six-address constructor.\n- It reads the current Mainnet block and deployer TRX balance but does not sign or broadcast a transaction and does not spend TRX.\n- Run locally after installing dependencies and copying `.env.example` to `.env`: `npm run preflight:mainnet`.\n- The preflight is not an audit, legal clearance, deployment, or final Energy quote.\n\n## 4. Mandatory gates before mainnet
 
 Do not deploy until every gate below is complete.
 
@@ -106,7 +106,7 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 - [ ] Confirm all six intended wallet balances and the complete allocation schedule.
 - [ ] Publish the mainnet address only after all checks pass.
 
-## 4. Mainnet deployment configuration — values to confirm
+## 5. Mainnet deployment configuration — values to confirm
 
 | Parameter | Planned value |
 |---|---|
@@ -125,7 +125,7 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 
 Do not copy the Shasta deployment page and merely change its network check. It is a testnet-only page with a hardcoded Shasta endpoint assumption and must not be used to deploy to Mainnet.
 
-## 5. Launch communications rules
+## 6. Launch communications rules
 
 Until mainnet deployment is confirmed:
 
@@ -137,7 +137,7 @@ Until mainnet deployment is confirmed:
 
 After deployment, publish the verified mainnet contract address, source verification link, supply, allocation, risks and current product status.
 
-## 6. Official technical references
+## 7. Official technical references
 
 - TRON deployment guide: https://developers.tron.network/docs/deploying
 - TRON Bandwidth and Energy: https://developers.tron.network/docs/bandwidth-and-energy
@@ -145,7 +145,7 @@ After deployment, publish the verified mainnet contract address, source verifica
 - Current test contract: https://shasta.tronscan.org/contract/TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg
 - Source repository: https://github.com/mtaskentt/mavrion
 
-## 7. Sign-off record
+## 8. Sign-off record
 
 | Role | Name / organization | Approval date | Evidence |
 |---|---|---|---|
