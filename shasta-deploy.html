@@ -28,8 +28,8 @@ code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#080d16;padding:
 <p class="warn small">TronLink Mainnet gösterirse, dağıtıcı adresi farklıysa veya işlem beklenenden farklıysa devam etmeyin. Onaylamadan önce cüzdan ekranını dikkatle kontrol edin.</p>
 </main>
 <script type="module">
-const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion/main/contracts/MAVR.sol";
-const COMPILER_URL = "https://raw.githubusercontent.com/tronprotocol/solc-bin/main/wasm/soljson-v0.8.31+commit.c2812a3d.js";
+const SOURCE_URL = "https://raw.githubusercontent.com/mtaskentt/mavrion/08df29a2b88c29cbd4bd721b47552eaefc3cb1e5/contracts/MAVR.sol";
+const COMPILER_URL = "https://raw.githubusercontent.com/tronprotocol/solc-bin/b2e4c661d6df79c8f57b232d63ebfe7547cd3a84/wasm/soljson-v0.8.31+commit.c2812a3d.js";
 const DEPLOYER = "TZAirtevyep43gNubEifv8eSF6tFRS8Dxw";
 const FOUNDER = "TAZarhoVvo42DhWQ2q69hP5k1Bw372XU2o";
 const EXPECTED_SUPPLY = 150000000n * 10n ** 18n;
@@ -91,12 +91,12 @@ async function connectAndCompile(){
     const response = await fetch(SOURCE_URL, {cache:"no-store"});
     if (!response.ok) throw new Error("GitHub kaynak dosyası alınamadı: HTTP " + response.status);
     const source = await response.text();
-    if (!source.includes("pragma solidity ^0.8.31;") || !source.includes("contract MAVR")) throw new Error("GitHub kaynağı beklenen MAVRION 0.8.31 sözleşmesi değil.");
+    if (!source.includes("pragma solidity ^0.8.31;") || !source.includes("contract MAVR") || !source.includes('string public constant name = "MAVRION";') || !source.includes('string public constant symbol = "MAVR";') || !source.includes("150_000_000 * 10 ** 18")) throw new Error("GitHub kaynağı beklenen MAVRION 0.8.31 / 150M sabit arz sözleşmesi değil.");
     status("Source loaded. Solidity 0.8.31 ile sözleşme derleniyor…");
     const compiled = await compileInWorker(source);
     artifact = {abi:compiled.abi,bytecode:compiled.bytecode};
 
-    $("details").textContent = "Compiler: " + compiled.version + " · Source: mavrion-network / fix/tronscan-solc-0.8.26 · Contract: MavrionToken";
+    $("details").textContent = "Compiler: " + compiled.version + " · Source commit: 08df29a2b88c29cbd4bd721b47552eaefc3cb1e5 · Contract: MAVR · Fixed supply: 150,000,000";
     $("deploy").disabled = false;
     status("Compilation successful. No transaction has been sent. Review the deploy button before continuing.");
   } catch(e){ status("ERROR: " + (e?.message || String(e))); }
@@ -104,6 +104,7 @@ async function connectAndCompile(){
 }
 async function deploy(){
   $("deploy").disabled=true;
+  let broadcastAccepted = false;
   try{
     if(!tronWeb || !artifact) throw new Error("Connect and compile first.");
     if(tronWeb.defaultAddress?.base58 !== DEPLOYER) throw new Error("TronLink account changed. Stop and reconnect.");
@@ -124,6 +125,7 @@ async function deploy(){
     status("Signed in TronLink. Broadcasting to Shasta…");
     const broadcast = await tronWeb.trx.sendRawTransaction(signed);
     if(!broadcast?.result) throw new Error("Broadcast rejected: " + JSON.stringify(broadcast));
+    broadcastAccepted = true;
     const txid = broadcast.txid || tx.txID;
     $("details").textContent = "Transaction ID: " + txid + "\nExpected contract address (not yet confirmed): " + tronWeb.address.fromHex(tx.contract_address);
     status("Broadcast accepted. Waiting for solidified receipt…");
@@ -149,7 +151,7 @@ async function deploy(){
     $("details").textContent = "CONFIRMED\nContract: "+address+"\nTransaction: "+txid+"\nKurucu bakiyesi: 150.000.000 MAVRION";
     status("BAŞARILI: Shasta dağıtımı ve arz doğrulaması tamamlandı.");
   }catch(e){status("STOP: "+(e?.message||String(e)));}
-  finally{$("deploy").disabled=false;}
+  finally{if(!broadcastAccepted) $("deploy").disabled=false;}
 }
 $("connect").addEventListener("click",connectAndCompile);
 $("deploy").addEventListener("click",deploy);
