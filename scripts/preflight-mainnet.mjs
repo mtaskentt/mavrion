@@ -2,7 +2,11 @@ import { TronWeb } from "tronweb";
 import { readFile } from "node:fs/promises";
 
 // Read-only Mainnet preflight: no signing, broadcasting, or TRX spending.
-const tronWeb = new TronWeb({ fullHost: "https://api.trongrid.io" });
+const apiKey = process.env.TRON_PRO_API_KEY?.trim();
+const tronWeb = new TronWeb({
+  fullHost: "https://api.trongrid.io",
+  headers: apiKey ? { "TRON-PRO-API-KEY": apiKey } : {}
+});
 const wallets = {
   founder: process.env.MAVR_FOUNDER_WALLET?.trim(),
   community: process.env.MAVR_COMMUNITY_WALLET?.trim(),
@@ -40,10 +44,11 @@ if (!constructor || constructor.inputs?.length !== 6 ||
   throw new Error("Compiled constructor does not match the required six-address allocation design.");
 }
 
-const [block, balanceSun] = await Promise.all([
-  tronWeb.trx.getCurrentBlock(),
-  tronWeb.trx.getBalance(deployer)
-]);
+// Keep unauthenticated TronGrid traffic low: read the block, pause briefly,
+// then read the deployer balance. An optional API key may be supplied locally.
+const block = await tronWeb.trx.getCurrentBlock();
+await new Promise((resolve) => setTimeout(resolve, 1_100));
+const balanceSun = await tronWeb.trx.getBalance(deployer);
 const blockNumber = block?.block_header?.raw_data?.number;
 if (blockNumber === undefined || blockNumber === null) {
   throw new Error("Could not read a current TRON Mainnet block.");
