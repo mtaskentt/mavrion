@@ -66,4 +66,35 @@ contract MAVRTest {
         vm.expectRevert(MAVR.ZeroAddress.selector);
         new MAVR(address(0));
     }
+
+    function testSupplyRemainsConstantAfterTransfers() public {
+        uint256 supplyBefore = token.totalSupply();
+        vm.prank(FOUNDER);
+        token.transfer(OTHER, 100 ether);
+        require(token.totalSupply() == supplyBefore, "transfer changed supply");
+    }
+
+    function testRejectsZeroSpenderOnApprove() public {
+        vm.prank(FOUNDER);
+        vm.expectRevert(MAVR.ZeroAddress.selector);
+        token.approve(address(0), 1);
+    }
+
+    function testTransferFromCannotExceedAllowance() public {
+        vm.prank(FOUNDER);
+        token.approve(address(this), 5 ether);
+        vm.expectRevert(MAVR.InsufficientAllowance.selector);
+        token.transferFrom(FOUNDER, OTHER, 6 ether);
+        require(token.balanceOf(FOUNDER) == 150_000_000 ether, "failed transfer changed balance");
+    }
+
+    function testTransferToSelfPreservesBalanceAndSupply() public {
+        uint256 balanceBefore = token.balanceOf(FOUNDER);
+        uint256 supplyBefore = token.totalSupply();
+        vm.prank(FOUNDER);
+        token.transfer(FOUNDER, 10 ether);
+        require(token.balanceOf(FOUNDER) == balanceBefore, "self transfer changed balance");
+        require(token.totalSupply() == supplyBefore, "self transfer changed supply");
+    }
+
 }
