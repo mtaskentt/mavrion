@@ -1,17 +1,17 @@
 import { TronWeb } from "tronweb";
 import { readFile } from "node:fs/promises";
 
-// This preflight is read-only: it does not sign, broadcast, or spend TRX.
+// Read-only Mainnet preflight: no signing, broadcasting, or TRX spending.
 const tronWeb = new TronWeb({ fullHost: "https://api.trongrid.io" });
 const wallets = {
-  founder: process.env.MAVR_FOUNDER_WALLET,
-  community: process.env.MAVR_COMMUNITY_WALLET,
-  treasury: process.env.MAVR_TREASURY_WALLET,
-  development: process.env.MAVR_DEVELOPMENT_WALLET,
-  liquidity: process.env.MAVR_LIQUIDITY_WALLET,
-  strategic: process.env.MAVR_STRATEGIC_WALLET
+  founder: process.env.MAVR_FOUNDER_WALLET?.trim(),
+  community: process.env.MAVR_COMMUNITY_WALLET?.trim(),
+  treasury: process.env.MAVR_TREASURY_WALLET?.trim(),
+  development: process.env.MAVR_DEVELOPMENT_WALLET?.trim(),
+  liquidity: process.env.MAVR_LIQUIDITY_WALLET?.trim(),
+  strategic: process.env.MAVR_STRATEGIC_WALLET?.trim()
 };
-const deployer = process.env.MAVR_DEPLOYER_ADDRESS;
+const deployer = process.env.MAVR_DEPLOYER_ADDRESS?.trim();
 
 if (!deployer || !tronWeb.isAddress(deployer)) {
   throw new Error("Set MAVR_DEPLOYER_ADDRESS to the public TRON address that will deploy the contract.");
@@ -25,6 +25,9 @@ const normalized = entries.map(([role, address]) => {
   return tronWeb.address.toHex(address);
 });
 if (new Set(normalized).size !== 6) throw new Error("The six allocation wallets must be distinct.");
+if (tronWeb.address.toHex(wallets.founder) !== tronWeb.address.toHex(deployer)) {
+  throw new Error("MAVR_DEPLOYER_ADDRESS must match MAVR_FOUNDER_WALLET in this launch configuration.");
+}
 
 const artifactPath = new URL("../build/contracts/MAVR.json", import.meta.url);
 const artifact = JSON.parse(await readFile(artifactPath, "utf8"));
@@ -41,15 +44,19 @@ const [block, balanceSun] = await Promise.all([
   tronWeb.trx.getCurrentBlock(),
   tronWeb.trx.getBalance(deployer)
 ]);
-if (!block?.block_header?.raw_data?.number) throw new Error("Could not read a current TRON Mainnet block.");
+const blockNumber = block?.block_header?.raw_data?.number;
+if (blockNumber === undefined || blockNumber === null) {
+  throw new Error("Could not read a current TRON Mainnet block.");
+}
 const balance = BigInt(balanceSun.toString());
 const bytecodeBytes = artifact.bytecode.replace(/^0x/, "").length / 2;
 
 console.log("MAVRION MAINNET READ-ONLY PREFLIGHT: PASSED");
 console.log("Network: TRON Mainnet (TronGrid Mainnet endpoint)");
-console.log("Latest block: " + block.block_header.raw_data.number);
+console.log("Latest block: " + blockNumber);
 console.log("Public deployer: " + deployer);
 console.log("Current deployer balance: " + (Number(balance) / 1_000_000).toFixed(6) + " TRX");
+console.log("Deployer equals founder allocation wallet: yes");
 console.log("Six distinct allocation addresses: valid");
 console.log("Constructor: six address arguments");
 console.log("Token: MAVRION (MAVR), 150,000,000 fixed supply, 18 decimals");
