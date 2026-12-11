@@ -26,10 +26,18 @@ Recorded properties in the source:
 - `symbol = "MAVR"`
 - `decimals = 18`
 - `TOTAL_SUPPLY = 150_000_000 * 10 ** 18`
-- Constructor mints the fixed supply once to the constructor's `founderWallet` parameter.
-- No external mint function or owner-controlled mint role is present.
+- The current candidate constructor accepts six distinct allocation wallets and mints the fixed supply once:
+  - Founder: 37,500,000 MAVR (25%)
+  - Community & ecosystem: 37,500,000 MAVR (25%)
+  - Treasury: 22,500,000 MAVR (15%)
+  - Protocol development: 22,500,000 MAVR (15%)
+  - Liquidity & market operations: 22,500,000 MAVR (15%)
+  - Strategic partnerships: 7,500,000 MAVR (5%)
+- All six allocations are immediately transferable; no vesting or time-lock logic is implemented.
+- No external mint function, owner/admin role, pause, blacklist or upgrade function is present.
 - Includes `balanceOf`, `transfer`, `approve`, `allowance`, and `transferFrom`.
 - Emits `Transfer` and `Approval` events.
+- The earlier Shasta contract address recorded in this document is a separate, earlier testnet deployment. It is not evidence that the current six-allocation candidate has been deployed or that its bytecode matches the earlier contract.
 
 This is a source-level review only. It is not a formal audit, proof of safe deployment, or proof that the deployed bytecode exactly matches the current default-branch source.
 
@@ -60,8 +68,8 @@ Do not deploy until every gate below is complete.
 ### Gate C — Token allocation and governance
 
 - [ ] Approve a written allocation schedule for all 150,000,000 MAVR.
-- [ ] Specify founder, ecosystem, development, treasury, community and any other allocations; do not invent allocations after launch.
-- [ ] Define vesting and lockups where applicable.
+- [ ] Approve the six-wallet allocation schedule: Founder 25%, Community & ecosystem 25%, Treasury 15%, Protocol development 15%, Liquidity & market operations 15%, Strategic partnerships 5%.
+- [ ] Explicitly acknowledge that the current candidate has no vesting or time locks and that all allocations are immediately transferable; if vesting is required, redesign and retest before deployment.
 - [ ] Confirm no additional minting will be possible.
 - [ ] If future burns are contemplated, document the source of tokens, authorization, execution and public proof. Burns must not be represented as guaranteed.
 - [ ] Publish the allocation wallet addresses only after custody and controls are verified.
@@ -92,9 +100,10 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 - [ ] Confirm the receipt reports successful execution.
 - [ ] Confirm contract bytecode exists at the resulting address.
 - [ ] Verify source code on TRONSCAN using the exact compiler and settings.
-- [ ] Read and record `name`, `symbol`, `decimals`, `totalSupply` and founder `balanceOf`.
+- [ ] Read and record `name`, `symbol`, `decimals` and `totalSupply`.
+- [ ] Read and record `balanceOf` for each of the six constructor wallets; confirm the exact allocation amounts: 37.5M, 37.5M, 22.5M, 22.5M, 22.5M and 7.5M MAVR.
 - [ ] Confirm the total supply equals exactly 150,000,000 × 10^18 base units.
-- [ ] Confirm the intended founder balance and allocation schedule.
+- [ ] Confirm all six intended wallet balances and the complete allocation schedule.
 - [ ] Publish the mainnet address only after all checks pass.
 
 ## 4. Mainnet deployment configuration — values to confirm
@@ -107,7 +116,7 @@ TRON smart-contract deployment requires Energy and Bandwidth. Energy can be obta
 | Symbol | MAVR |
 | Decimals | 18 |
 | Fixed supply | 150,000,000 MAVR |
-| Constructor argument | Verified founder wallet address |
+| Constructor arguments | Six independently verified allocation wallet addresses, checked in the exact role order |
 | Solidity compiler | 0.8.31, subject to reproducible build validation |
 | Optimizer | Must match the final verified build |
 | EVM version | Must match the final verified build |

@@ -469,6 +469,90 @@ footer p {
 @media(max-width:850px){.token-panel{grid-template-columns:1fr}.token-mark{min-height:210px;grid-row:1}.token-copy{grid-row:2}}
 @media(max-width:560px){.token-facts{grid-template-columns:1fr}.roadmap-item{grid-template-columns:38px 1fr}.roadmap-item small{grid-column:2}.community-panel{padding:28px}.hero-note{font-size:9px}.nav-links{gap:14px}}
 
+
+/* MAVRION premium interface refinement — additive, preserving existing sections */
+:root{
+  --bg:#030711;--panel:#091426;--panel2:#0d1c31;--blue:#39a8ff;
+  --blue2:#8bcfff;--white:#f4f8ff;--muted:#a8b8ce;--line:rgba(126,174,226,.16);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(22,105,190,.13),transparent 34%),
+    radial-gradient(ellipse at 88% 24%,rgba(32,125,220,.10),transparent 30%),
+    #030711;
+  letter-spacing:.01em;
+}
+header{
+  background:rgba(3,7,17,.82);
+  border-bottom:1px solid rgba(112,170,230,.18);
+  box-shadow:0 12px 40px rgba(0,0,0,.18);
+}
+.nav{min-height:84px}
+.brand{font-size:25px;letter-spacing:3.6px;text-shadow:0 0 24px rgba(57,168,255,.14)}
+.nav-links a{font-size:10px;letter-spacing:1.35px;transition:color .2s ease}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:720px;
+  background:
+    linear-gradient(90deg,rgba(3,7,17,.96),rgba(5,15,30,.78)),
+    radial-gradient(circle at 78% 42%,rgba(38,156,255,.22),transparent 35%),
+    linear-gradient(135deg,#030711,#091a30);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;
+  background-image:linear-gradient(rgba(130,180,230,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(130,180,230,.08) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(to bottom,black,transparent 92%);
+}
+.hero h1{letter-spacing:-.045em;text-shadow:0 12px 42px rgba(0,0,0,.28)}
+.hero-lead{font-size:18px;max-width:650px}
+.hero-visual img{filter:drop-shadow(0 0 55px rgba(35,145,255,.25));}
+.btn{
+  min-height:48px;padding:15px 25px;border-radius:7px;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(115deg,#1688ed,#43b4ff);box-shadow:0 10px 28px rgba(25,139,235,.2)}
+.btn-primary:hover{box-shadow:0 14px 34px rgba(25,139,235,.32)}
+.btn-outline{border-color:rgba(83,177,255,.55);background:rgba(14,37,62,.35)}
+section{position:relative}
+.section-label{letter-spacing:4.5px}
+.section-title{letter-spacing:-.035em}
+.section-text{font-size:15px}
+.card,.feature,.stat,.contact-box{
+  background:linear-gradient(145deg,rgba(12,27,48,.94),rgba(5,13,26,.94));
+  border-color:rgba(126,174,226,.16);
+  box-shadow:0 18px 50px rgba(0,0,0,.12);
+}
+.card{border-radius:18px;min-height:190px}
+.card:hover{transform:translateY(-6px);border-color:rgba(57,168,255,.48);box-shadow:0 22px 55px rgba(0,0,0,.24)}
+.token-panel{
+  border-radius:24px;
+  background:radial-gradient(circle at 90% 15%,rgba(42,147,255,.13),transparent 35%),linear-gradient(145deg,#0d1d33,#050b16);
+  box-shadow:0 25px 80px rgba(0,0,0,.24);
+}
+.token-core{box-shadow:0 0 90px rgba(38,156,255,.3),inset 0 0 30px rgba(120,190,255,.08)}
+.token-facts div{background:rgba(255,255,255,.045);border-color:rgba(126,174,226,.15);min-height:72px}
+.token-facts strong{overflow-wrap:anywhere}
+.token-box{border-radius:20px;background:linear-gradient(145deg,rgba(11,27,48,.96),rgba(5,12,24,.96));box-shadow:0 20px 65px rgba(0,0,0,.18)}
+.roadmap{border-top-color:rgba(126,174,226,.2)}
+.roadmap-item{padding:29px 10px;border-bottom-color:rgba(126,174,226,.14)}
+.roadmap-item>span{font-size:24px}
+.roadmap-item small{border:1px solid rgba(57,168,255,.25);border-radius:30px;padding:6px 10px;color:#8ccaff}
+.community-panel{border-radius:24px;background:radial-gradient(circle at 88% 12%,rgba(38,156,255,.18),transparent 36%),linear-gradient(145deg,#0b1b30,#050b16);box-shadow:0 22px 70px rgba(0,0,0,.2)}
+footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
+@media(max-width:850px){
+  .nav{min-height:auto;padding:18px 0}
+  .hero{min-height:auto}
+  .hero-grid{gap:30px}
+}
+@media(max-width:560px){
+  .hero{padding:76px 0 58px}
+  .hero h1{font-size:clamp(42px,12vw,54px)}
+  .hero-lead{font-size:16px}
+  .token-panel{padding:24px 18px}
+  .roadmap-item{gap:12px}
+}
+
 </style>
 
 
@@ -509,6 +593,7 @@ footer p {
       <a href="#vision">VISION</a>
       <a href="#ecosystem">ECOSYSTEM</a>
       <a href="#token">TOKEN</a>
+      <a href="#allocation">ALLOCATION</a>
       <a href="#network">NETWORK</a>
       <a href="#roadmap">ROADMAP</a>
       <a href="#community">COMMUNITY</a>
@@ -573,6 +658,32 @@ footer p {
       <div class="token-mark" aria-hidden="true"><div class="token-orbit orbit-one"></div><div class="token-orbit orbit-two"></div><div class="token-core">M</div></div>
     </div>
     <p class="disclaimer">MAVR is currently available only as a Shasta testnet prototype. It cannot be treated as a mainnet token or an investment. No public sale, exchange listing, liquidity pool, token price, or investment return is being offered or promised. Beware of unofficial tokens and accounts.</p>
+  </div>
+</section>
+
+
+<section id="allocation" class="token-section">
+  <div class="container">
+    <div class="section-label">FIXED SUPPLY & ALLOCATION</div>
+    <h2 class="section-title">150 Million MAVR. Six Defined Allocations.</h2>
+    <p class="section-text">The current MAVRION contract candidate is designed with a fixed supply of 150,000,000 MAVR, created once at deployment and assigned to six distinct public wallet addresses. The allocation model below is the published development proposal; this six-wallet candidate has not yet been deployed.</p>
+    <div class="token-box">
+      <div class="token-status">CONTRACT CANDIDATE · NOT DEPLOYED</div>
+      <div class="token-facts">
+        <div><span>FOUNDER</span><strong>37,500,000 · 25%</strong></div>
+        <div><span>COMMUNITY & ECOSYSTEM</span><strong>37,500,000 · 25%</strong></div>
+        <div><span>TREASURY</span><strong>22,500,000 · 15%</strong></div>
+        <div><span>PROTOCOL DEVELOPMENT</span><strong>22,500,000 · 15%</strong></div>
+        <div><span>LIQUIDITY</span><strong>22,500,000 · 15%</strong></div>
+        <div><span>STRATEGIC PARTNERSHIPS</span><strong>7,500,000 · 5%</strong></div>
+      </div>
+      <p><strong>Supply rule:</strong> 150,000,000 MAVR maximum at deployment. The candidate contains no public mint, owner/admin, pause, blacklist or upgrade function. It does not include vesting or automatic time locks; allocations are transferable after deployment.</p>
+      <div class="hero-buttons" style="margin-top:24px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://github.com/mtaskentt/mavrion/blob/feature/mavr-fixed-allocation-trc20/contracts/MAVR.sol" target="_blank" rel="noopener noreferrer">READ SIX-ALLOCATION CONTRACT</a>
+        <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/pull/2" target="_blank" rel="noopener noreferrer">VIEW CONTRACT REVIEW</a>
+      </div>
+      <p class="disclaimer">This allocation model is a development candidate, not a live token distribution. It is not a Mainnet contract, public sale, exchange listing or liquidity pool. No price or investment return is promised. Mainnet deployment remains blocked pending security, legal, wallet-custody and funding requirements.</p>
+    </div>
   </div>
 </section>
 

@@ -12,15 +12,22 @@ interface IERC20Minimal {
 
 /**
  * @title MAVRION (MAVR)
- * @notice Fixed-supply TRC-20-compatible token for MAVRION NETWORK.
- * @dev The full 150 million supply is created once and assigned to the
- *      founder wallet at deployment. No owner or external mint function.
+ * @notice Fixed-supply TRC-20 token with six fixed genesis allocations.
+ * @dev All allocations are assigned once in the constructor. There is no
+ *      owner, admin, public mint, pause, blacklist, or upgrade function.
+ *      Allocation wallets are not automatically time-locked by this token.
  */
 contract MAVR is IERC20Minimal {
     string public constant name = "MAVRION";
     string public constant symbol = "MAVR";
     uint8 public constant decimals = 18;
 
+    uint256 public constant FOUNDER_ALLOCATION = 37_500_000 * 10 ** 18;
+    uint256 public constant COMMUNITY_ALLOCATION = 37_500_000 * 10 ** 18;
+    uint256 public constant TREASURY_ALLOCATION = 22_500_000 * 10 ** 18;
+    uint256 public constant DEVELOPMENT_ALLOCATION = 22_500_000 * 10 ** 18;
+    uint256 public constant LIQUIDITY_ALLOCATION = 22_500_000 * 10 ** 18;
+    uint256 public constant STRATEGIC_ALLOCATION = 7_500_000 * 10 ** 18;
     uint256 public constant TOTAL_SUPPLY = 150_000_000 * 10 ** 18;
 
     mapping(address => uint256) private _balances;
@@ -28,15 +35,43 @@ contract MAVR is IERC20Minimal {
     uint256 private _totalSupply;
 
     error ZeroAddress();
+    error DuplicateWallet();
     error InsufficientBalance();
     error InsufficientAllowance();
 
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
-    constructor(address founderWallet) {
-        if (founderWallet == address(0)) revert ZeroAddress();
-        _mint(founderWallet, TOTAL_SUPPLY);
+    constructor(
+        address founderWallet,
+        address communityWallet,
+        address treasuryWallet,
+        address developmentWallet,
+        address liquidityWallet,
+        address strategicWallet
+    ) {
+        address[6] memory wallets = [
+            founderWallet,
+            communityWallet,
+            treasuryWallet,
+            developmentWallet,
+            liquidityWallet,
+            strategicWallet
+        ];
+
+        for (uint256 i = 0; i < wallets.length; i++) {
+            if (wallets[i] == address(0)) revert ZeroAddress();
+            for (uint256 j = i + 1; j < wallets.length; j++) {
+                if (wallets[i] == wallets[j]) revert DuplicateWallet();
+            }
+        }
+
+        _mint(founderWallet, FOUNDER_ALLOCATION);
+        _mint(communityWallet, COMMUNITY_ALLOCATION);
+        _mint(treasuryWallet, TREASURY_ALLOCATION);
+        _mint(developmentWallet, DEVELOPMENT_ALLOCATION);
+        _mint(liquidityWallet, LIQUIDITY_ALLOCATION);
+        _mint(strategicWallet, STRATEGIC_ALLOCATION);
     }
 
     function totalSupply() external view override returns (uint256) {
@@ -88,7 +123,6 @@ contract MAVR is IERC20Minimal {
     }
 
     function _mint(address to, uint256 amount) internal {
-        if (to == address(0)) revert ZeroAddress();
         _totalSupply += amount;
         unchecked {
             _balances[to] += amount;

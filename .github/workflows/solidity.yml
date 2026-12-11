@@ -9,6 +9,7 @@ on:
       - "package.json"
       - "tronbox-config.js"
       - "scripts/**"
+      - "shasta-deploy.html"
       - ".github/workflows/solidity.yml"
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - "package.json"
       - "tronbox-config.js"
       - "scripts/**"
+      - "shasta-deploy.html"
       - ".github/workflows/solidity.yml"
   workflow_dispatch:
 
@@ -40,8 +42,15 @@ jobs:
         run: |
           npm audit --json > npm-audit.json || true
           node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,direct:v.isDirect,range:v.range,fix:v.fixAvailable,via:v.via}))'
-      - name: Check Shasta deployment script syntax
-        run: node --check scripts/deploy-shasta.mjs
+      - name: Check deployment script syntax
+        run: |
+          node --check scripts/deploy-shasta.mjs
+          node --check scripts/preflight-shasta.mjs
+          node --check scripts/deploy-mainnet.mjs
+      - name: Check Shasta browser deployment page syntax
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const html=fs.readFileSync("shasta-deploy.html","utf8"); const match=html.match(/<script type="module">([\s\S]*?)<\/script>/); if (!match) throw new Error("Shasta deployment module not found"); fs.writeFileSync("/tmp/mavr-shasta-deploy.mjs", match[1]);'
+          node --check /tmp/mavr-shasta-deploy.mjs
       - name: Compile for TRON with TronBox
         run: npx tronbox compile
 
