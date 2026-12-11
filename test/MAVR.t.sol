@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.31;
+pragma solidity 0.8.31;
 
 import "../contracts/MAVR.sol";
 
@@ -12,26 +12,37 @@ contract MAVRTest {
     Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
 
     address private constant FOUNDER = address(0xA11CE);
+    address private constant COMMUNITY = address(0xCA11);
+    address private constant TREASURY = address(0x7EA5);
+    address private constant DEVELOPMENT = address(0xDE7);
+    address private constant LIQUIDITY = address(0x119);
+    address private constant STRATEGIC = address(0x57A7);
     address private constant OTHER = address(0xB0B);
 
     MAVR private token;
 
     function setUp() public {
-        token = new MAVR(FOUNDER);
+        token = new MAVR(FOUNDER, COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, STRATEGIC);
     }
 
-    function testFixedSupplyAssignedToFounder() public view {
-        uint256 expectedSupply = 150_000_000 * 10 ** 18;
-        require(token.totalSupply() == expectedSupply, "wrong total supply");
-        require(token.balanceOf(FOUNDER) == expectedSupply, "founder must receive full supply");
-        require(token.balanceOf(OTHER) == 0, "other wallet must start empty");
+    function testFixedSupplyAndSixAllocations() public view {
+        require(token.totalSupply() == 150_000_000 ether, "wrong total supply");
+        require(token.balanceOf(FOUNDER) == 37_500_000 ether, "founder allocation wrong");
+        require(token.balanceOf(COMMUNITY) == 37_500_000 ether, "community allocation wrong");
+        require(token.balanceOf(TREASURY) == 22_500_000 ether, "treasury allocation wrong");
+        require(token.balanceOf(DEVELOPMENT) == 22_500_000 ether, "development allocation wrong");
+        require(token.balanceOf(LIQUIDITY) == 22_500_000 ether, "liquidity allocation wrong");
+        require(token.balanceOf(STRATEGIC) == 7_500_000 ether, "strategic allocation wrong");
+        require(token.balanceOf(OTHER) == 0, "unexpected balance");
         require(token.decimals() == 18, "wrong decimals");
+        require(keccak256(bytes(token.name())) == keccak256(bytes("MAVRION")), "wrong name");
+        require(keccak256(bytes(token.symbol())) == keccak256(bytes("MAVR")), "wrong symbol");
     }
 
     function testTransfer() public {
         vm.prank(FOUNDER);
         require(token.transfer(OTHER, 25 ether), "transfer returned false");
-        require(token.balanceOf(FOUNDER) == 150_000_000 ether - 25 ether, "sender balance wrong");
+        require(token.balanceOf(FOUNDER) == 37_500_000 ether - 25 ether, "sender balance wrong");
         require(token.balanceOf(OTHER) == 25 ether, "recipient balance wrong");
     }
 
@@ -53,7 +64,7 @@ contract MAVRTest {
     function testRejectsInsufficientBalance() public {
         vm.prank(FOUNDER);
         vm.expectRevert(MAVR.InsufficientBalance.selector);
-        token.transfer(OTHER, 150_000_001 ether);
+        token.transfer(OTHER, 37_500_001 ether);
     }
 
     function testRejectsInsufficientAllowance() public {
@@ -64,7 +75,12 @@ contract MAVRTest {
 
     function testRejectsZeroWalletInConstructor() public {
         vm.expectRevert(MAVR.ZeroAddress.selector);
-        new MAVR(address(0));
+        new MAVR(address(0), COMMUNITY, TREASURY, DEVELOPMENT, LIQUIDITY, STRATEGIC);
+    }
+
+    function testRejectsDuplicateWallets() public {
+        vm.expectRevert(MAVR.DuplicateWallet.selector);
+        new MAVR(FOUNDER, FOUNDER, TREASURY, DEVELOPMENT, LIQUIDITY, STRATEGIC);
     }
 
     function testSupplyRemainsConstantAfterTransfers() public {
@@ -85,7 +101,7 @@ contract MAVRTest {
         token.approve(address(this), 5 ether);
         vm.expectRevert(MAVR.InsufficientAllowance.selector);
         token.transferFrom(FOUNDER, OTHER, 6 ether);
-        require(token.balanceOf(FOUNDER) == 150_000_000 ether, "failed transfer changed balance");
+        require(token.balanceOf(FOUNDER) == 37_500_000 ether, "failed transfer changed balance");
     }
 
     function testTransferToSelfPreservesBalanceAndSupply() public {
@@ -96,5 +112,4 @@ contract MAVRTest {
         require(token.balanceOf(FOUNDER) == balanceBefore, "self transfer changed balance");
         require(token.totalSupply() == supplyBefore, "self transfer changed supply");
     }
-
 }
