@@ -10,12 +10,13 @@
 - The constructor mints the initial supply once to its `founderWallet` argument.
 - There is no external mint function or owner-controlled mint role in the source.
 - Transfers, approvals and delegated transfers are implemented.
-- `test/MAVR.t.sol` contains Foundry tests. Additional cases have been added in this development branch, but they have **not yet been executed** in a verified build environment.
+- The expanded Foundry test suite in this development branch has now completed successfully in GitHub Actions: workflow run **#1**, commit `babb1eef53887edf71742a4be4b3c68f7e4fb202`, conclusion **success**. The existing Solidity checks also completed successfully in the same pull-request validation.
+- A successful Foundry run validates the tested source-level behavior in that build environment. It does **not** prove TRON TVM compatibility, deployed Shasta state, independent contract audit, or mainnet readiness.
 - `foundry.toml` currently pins Solidity 0.8.33, while the existing launch-plan text mentions 0.8.31 as a tentative compiler version. `package.json` also declares solc 0.8.33. The final compiler and all build settings must be reconciled and pinned before source verification or deployment.
 
 ## Immediate validation sequence
 
-1. Run the complete Foundry test suite in a clean environment and retain the full output.
+1. **Completed:** Run the Foundry test suite in GitHub Actions. Preserve the workflow result and commit reference above.
 2. Compile with the exact TRON-compatible toolchain intended for deployment; do not assume an EVM/Foundry pass proves TVM compatibility.
 3. Reproduce the Shasta deployment bytecode using the exact source commit, compiler, optimizer and constructor argument.
 4. Compare deployed bytecode/source verification and read on-chain `name`, `symbol`, `decimals`, `totalSupply` and `balanceOf` values from an independent TRON endpoint/explorer.
