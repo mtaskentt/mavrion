@@ -1,20 +1,24 @@
 # MAVRION — TRON Mainnet Launch Readiness Plan
 
-**Version:** 1.0  
-**Date:** 11 December 2026  
+**Version:** 1.1  
+**Date:** 13 December 2026  
 **Current status:** NOT READY FOR MAINNET DEPLOYMENT
 
 ## 1. Current deployment facts
 
 - Network: TRON Shasta testnet
-- Test contract: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj`
+- Repository-recorded Shasta contract reference: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj`
+- Repository-recorded deployment transaction: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`
 - Token: MAVRION (MAVR)
-- Intended fixed supply: 150,000,000 × 10^18 base units
-- Decimals: 18
-- Founder address configured in the constructor: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
-- Deployer address used by the Shasta deployment page: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
+- Intended fixed supply in the current source: 150,000,000 × 10^18 base units
+- Decimals in the current source: 18
+- Repository-recorded deployer address: `TZAirtevyep43gNubEifv8eSF6tFRS8Dxw`
 
-The Shasta contract is not the TRON Mainnet token. Mainnet deployment creates a separate contract address and a separate token instance. Testnet balances do not migrate automatically.
+**Verification status:** The contract address, transaction receipt, deployed bytecode, constructor arguments and six resulting token balances have not yet been independently confirmed in this plan revision. Treat the address and transaction above as repository records, not as verified on-chain facts. A previously recorded Shasta address, `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg`, also exists in project history; its relationship to the repository-recorded address is unresolved. Do not publish either as the definitive MAVR contract until the transaction and deployed contract are checked.
+
+**Wallet distinction:** The deployer is the account that submitted the deployment transaction. It is not automatically the founder allocation wallet. The current source constructor requires six distinct allocation wallet addresses in this exact order: founder, community, treasury, development, liquidity and strategic partnerships. The deployer address alone does not identify or verify any of those six allocation roles.
+
+The Shasta contract, once verified, is still not the TRON Mainnet token. Mainnet deployment creates a separate contract address and a separate token instance. Testnet balances do not migrate automatically.
 
 ## 2. Source review snapshot
 
@@ -37,7 +41,7 @@ Recorded properties in the source:
 - No external mint function, owner/admin role, pause, blacklist or upgrade function is present.
 - Includes `balanceOf`, `transfer`, `approve`, `allowance`, and `transferFrom`.
 - Emits `Transfer` and `Approval` events.
-- Latest recorded Shasta test deployment: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj` (TXID: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`). The transaction was reported successful on Shasta. This record alone does not prove that the deployed bytecode exactly matches the current six-allocation source; reproducible-build comparison remains required.
+- Repository-recorded Shasta deployment: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj` (TXID: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`). The project record reports a successful Shasta transaction, but this revision has not independently confirmed the receipt, deployed bytecode, constructor arguments or balances. Reproducible-build comparison and on-chain read checks remain required.
 
 This is a source-level review only. It is not a formal audit, proof of safe deployment, or proof that the deployed bytecode exactly matches the current default-branch source.
 
@@ -70,7 +74,8 @@ Do not deploy until every gate below is complete.
 - [ ] Pin the exact Solidity compiler version and build settings.
 - [ ] Reproduce the bytecode from the frozen source in a clean environment.
 - [ ] Compare deployed Shasta behavior with the intended specification.
-- [ ] Review constructor parameter encoding and founder address.
+- [ ] Review constructor parameter encoding and verify all six allocation wallet addresses in role order.
+- [ ] Separately verify the deployer address and founder allocation wallet; do not assume they are the same account.
 - [ ] Run tests for zero-address rejection, initial supply, balances, transfer, insufficient balance, approval, transferFrom and insufficient allowance.
 - [ ] Obtain an independent smart-contract security review before production use.
 - [ ] Resolve all critical and high-severity findings.
