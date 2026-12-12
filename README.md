@@ -18,10 +18,10 @@ MAVRION NETWORK is an early-stage Web3 project focused on blockchain information
 | Standard | TRC-20-compatible |
 | Fixed total supply | 150,000,000 MAVR |
 | Decimals | 18 |
-| Contract source | `contracts/MAVR.sol` on the candidate branch |
-| Deployment status of this six-allocation candidate | NOT DEPLOYED |
+| Contract source | `contracts/MAVR.sol` on `main` |
+| Recorded Shasta deployment | `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj` (transaction recorded successful) |
 
-The current candidate mints the full fixed supply once in its constructor across six distinct recipient wallets:
+The current source on `main` defines a constructor that assigns the full fixed supply once across six distinct recipient wallets. The recorded Shasta deployment is listed below; exact deployed-bytecode correspondence to this source and final on-chain balances remain subject to reproducible-build and balance verification:
 
 | Allocation | Share | MAVR |
 |---|---:|---:|
@@ -45,7 +45,7 @@ Project records for the latest Shasta test deployment:
 - [Shasta contract and source page](https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj/code)
 - [Shasta deployment transaction](https://shasta.tronscan.org/transaction/7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa)
 
-The transaction was recorded as successful on Shasta. This is a testnet deployment only; Shasta tokens have no promised or implied monetary value. The Mainnet deployment must be created separately, and testnet balances do not migrate. The exact correspondence between the deployed testnet bytecode and the frozen production source must be confirmed during the final reproducible-build review.
+The transaction is recorded as successful on Shasta. This is a testnet deployment only; Shasta tokens have no promised or implied monetary value. The Mainnet deployment must be created separately, and testnet balances do not migrate. The exact correspondence between deployed testnet bytecode and the current six-allocation source, plus the six resulting balances, must be confirmed by reproducible-build and on-chain balance checks before this configuration is treated as final.
 
 ## Important status disclosure
 

@@ -1,77 +1,60 @@
 # MAVRION — Initial Paid Service Offers
 
-**Purpose:** Generate first customer revenue without selling MAVR tokens or asking customers to invest.
-**Contact:** mavrionnetwork@gmail.com
+**Purpose:** Earn first customer revenue from clearly scoped documentation work without selling MAVR tokens or asking customers to invest.  
+**Contact:** mavrionnetwork@gmail.com  
 **Project:** https://github.com/mtaskentt/mavrion
 
-These are proposed service packages. Do not advertise a service as available until the founder has confirmed delivery capacity, tools, and scope.
+## First pilot offer — TRON Project Documentation Pack
 
-## Offer 1 — TRON Token / Contract Readiness Review
-For founders preparing a TRC-20 token prototype.
+**Introductory pilot price:** USD 49  
+**Delivery target:** 2 business days after the customer supplies the required project information and approves the written scope.  
+**Included deliverables:**
+1. One-page project overview (Markdown or DOCX-ready text).
+2. Token facts and allocation disclosure draft based only on information supplied by the customer.
+3. Testnet-to-Mainnet readiness checklist.
+4. One partner/outreach email draft.
+5. One consolidated revision.
 
-Possible deliverables:
-- Review of token name, symbol, decimals, supply, and allocation assumptions.
-- Read-through of publicly supplied Solidity source.
-- Checklist of common contract and deployment risks.
-- Testnet verification walkthrough and documentation.
-- Written findings with clear severity labels and limitations.
+**Customer must provide:** project name and purpose, public website/repository links, token/network facts if relevant, intended audience, and any source material to be summarized.
 
-Not included: security certification, formal audit, legal opinion, guaranteed bug detection, mainnet deployment, custody, or handling private keys.
+**Boundaries:** This is writing and documentation organization, not a smart-contract audit, security certification, legal or tax opinion, investment/fundraising representation, wallet custody, code deployment or guarantee of funding. We will not invent token facts, security claims, partnerships, customers or results. If required source information is missing or inconsistent, the work pauses until clarified.
 
-## Offer 2 — Web3 Project Landing Page
-For early-stage Web3 teams needing a clear public project page.
+**Start process:** Customer emails a short description and source links. MAVRION confirms fit, exact deliverables, price, timeline and payment terms in writing before work starts. No work or payment request is made until the scope is accepted.
 
-Possible deliverables:
-- One-page project site structure and copy.
-- Project overview, roadmap, team/contact, and risk disclosures.
-- Repository and public contract links.
-- Responsive layout review and deployment handoff.
+## Other services — not the first pilot
 
-Not included: hosting fees, paid third-party services, legal review, token sale processing, or guaranteed traffic.
+### Web3 Project Landing Page
+A one-page structure and copy package, responsive layout review and handoff notes. Do not promise custom development or deployment until the required tools and delivery capacity are confirmed.
 
-## Offer 3 — TRON Project Documentation Pack
-For teams that need clear technical and partner-facing documentation.
-
-Possible deliverables:
-- Project brief.
-- Token facts and allocation disclosure template.
-- Testnet-to-mainnet readiness checklist.
-- Technical roadmap and milestone definitions.
-- Partner outreach email draft.
-
-Not included: fundraising representation, investor solicitation, legal or financial advice, or a guarantee of sponsorship.
-
-## How a project starts
-1. Customer describes the project and desired deliverable by email.
-2. MAVRION confirms whether the work is within current delivery capacity.
-3. A written scope, price, timeline, and revision limit are agreed before work starts.
-4. Work begins only after the agreement and payment terms are clear.
-5. Customer receives the agreed files and handoff notes.
-
-## Trust and safety rules
-- Never request seed phrases, private keys, passwords, or wallet recovery files.
-- Never promise token price, investment returns, exchange listings, liquidity, or funding.
-- Never describe a code review as an independent security audit.
-- Never deploy to mainnet or handle customer funds without a separate written scope, appropriate controls, and legal review.
-- Clearly distinguish testnet prototypes from mainnet assets.
+### TRON Token / Contract Readiness Documentation
+A source-reading and checklist service only. It is not a formal audit, security certification, legal opinion or guarantee of bug detection. Do not accept private keys, seed phrases or wallet recovery files.
 
 ## First-customer outreach message
-Subject: Practical Web3 documentation and TRON project support
+
+**Subject: Affordable documentation support for your TRON/Web3 project**
 
 Hello,
 
-MAVRION is opening a small number of scoped support engagements for early-stage Web3 teams.
+MAVRION NETWORK is offering a limited introductory documentation package for early-stage TRON and Web3 teams.
 
-We can discuss practical help with TRON token/contract readiness documentation, Web3 project landing pages, and technical/partner documentation packs.
+For a fixed introductory price of USD 49, the package includes:
+- A one-page project overview
+- A token facts and allocation disclosure draft (based on your supplied information)
+- A testnet-to-Mainnet readiness checklist
+- One partner outreach email draft
+- One consolidated revision
 
-Each engagement is scoped in writing before work begins. We do not provide investment promises, security certifications, or custody services.
+Target delivery is two business days after the scope and source information are confirmed.
 
-If you are preparing a TRON-based project and need help organizing its public-facing technical materials, reply with a short description of the project and the deliverable you need.
+This is a documentation service only. It does not include a security audit, legal opinion, deployment, custody, investment solicitation or fundraising guarantee.
 
-Project: https://github.com/mtaskentt/mavrion
+If this could help your project, reply with your website/repository and a short description of the documents you need. We will confirm the scope and payment terms in writing before starting.
+
+Project: https://github.com/mtaskentt/mavrion  
 Contact: mavrionnetwork@gmail.com
 
 MAVRION NETWORK
 
 ---
-**Internal note:** This is a proposed offer sheet, not evidence that every service is currently staffed or ready for sale. Confirm delivery capability and pricing before sending to prospects.
+
+**Internal delivery rule:** Do not accept a job unless the customer-provided source material is sufficient and the deliverables can be completed accurately. Do not claim this service is an audit or technical certification. Do not promise a deadline until the scope and required inputs are confirmed.

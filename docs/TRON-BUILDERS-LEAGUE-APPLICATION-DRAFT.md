@@ -1,6 +1,6 @@
 # MAVRION NETWORK — TRON Builders League Application Draft
 
-**Status:** Draft prepared for founder review. Not submitted.
+**Status:** Draft prepared for founder review. Not submitted. Source/deployment reconciliation is pending.
 **Project:** MAVRION NETWORK
 **Founder contact:** mavrionnetwork@gmail.com
 **Repository:** https://github.com/mtaskentt/mavrion
@@ -32,9 +32,11 @@ These are product goals and roadmap modules; they must not be described as produ
 - A website foundation exists: https://mtaskentt.github.io/mavrion/
 - A MAVR token prototype has been deployed on TRON Shasta testnet.
 - Prototype token parameters: MAVRION (MAVR), 150,000,000 fixed units, 18 decimals.
-- Shasta testnet contract: `TLwJHA3FowoVEphWBRAWLfaHyy8oSTikbg`
-- The prototype is testnet-only. It is not a mainnet asset and has no established market value.
-- No independent smart-contract audit has been completed.
+- Recorded Shasta testnet contract: `TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj` (transaction: `7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa`).
+- The current Solidity source defines six fixed, immediately transferable allocations (Founder 25%, Community & ecosystem 25%, Treasury 15%, Development 15%, Liquidity 15%, Strategic partnerships 5%).
+- The Shasta transaction is recorded as successful, but exact deployed-bytecode correspondence to the current source and all six on-chain balances remain subject to reproducible-build and balance verification.
+- The prototype is testnet-only. It is not a Mainnet asset and has no established market value.
+- No independent smart-contract audit has been completed. No public token sale, exchange listing or liquidity pool is being claimed.
 - No public token sale, exchange listing, or liquidity pool is being claimed.
 - No user funds are currently being accepted.
 
