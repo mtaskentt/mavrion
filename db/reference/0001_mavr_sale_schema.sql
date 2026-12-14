@@ -71,3 +71,11 @@ COMMENT ON TABLE mavr_sale_orders IS
   'Reference order ledger. Wallet address is user-supplied and not proof of ownership.';
 COMMENT ON TABLE mavr_sale_order_events IS
   'Append-only by application policy; production DB role must not UPDATE or DELETE events.';
+
+-- The combined sale + bonus distribution cannot exceed the planned 12.5M MAVR cap.
+ALTER TABLE mavr_sale_campaigns
+  ADD CONSTRAINT mavr_campaign_combined_distribution_cap
+  CHECK (
+    sale_allocation_base_units + bonus_allocation_base_units
+    <= 12500000000000000000000000
+  );
