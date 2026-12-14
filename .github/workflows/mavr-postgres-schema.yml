@@ -63,3 +63,12 @@ jobs:
         env:
           PGPASSWORD: mavr_test_password
         run: bash db/reference/0003_mavr_concurrency_test.sh
+
+      - name: Apply least-privilege runtime roles
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0006_mavr_least_privilege_roles.sql
+      - name: Test runtime role boundaries
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0006_mavr_least_privilege_roles.test.sql
