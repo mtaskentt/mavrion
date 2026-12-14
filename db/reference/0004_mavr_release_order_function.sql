@@ -18,7 +18,7 @@ BEGIN
   IF p_order_id IS NULL THEN
     RAISE EXCEPTION 'ORDER_ID_REQUIRED';
   END IF;
-  IF p_release_reason NOT IN ('expired', 'cancelled') THEN
+  IF p_release_reason IS NULL OR p_release_reason NOT IN ('expired', 'cancelled') THEN
     RAISE EXCEPTION 'INVALID_RELEASE_REASON';
   END IF;
   IF p_now IS NULL THEN
