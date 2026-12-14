@@ -1,20 +1,19 @@
 // Reference-only MAVR order quote engine.
 // No payment verification, wallet access, database writes, or token transfers.
 
-export const TOKEN_DECIMALS = 18;
-export const TOKEN_SCALE = 10n ** 18n;
-export const USDT_DECIMALS = 6;
-export const PRICE_MICRO_USDT_PER_MAVR = 55_000n; // 0.055 USDT
-export const BONUS_BPS = 1_000n;
-export const BONUS_BPS_DENOMINATOR = 10_000n;
-export const TOTAL_DISTRIBUTION_CAP = 12_500_000n * TOKEN_SCALE;
+const TOKEN_DECIMALS = 18;
+const TOKEN_SCALE = 10n ** 18n;
+const PRICE_MICRO_USDT_PER_MAVR = 55_000n; // 0.055 USDT
+const BONUS_BPS = 1_000n;
+const BONUS_BPS_DENOMINATOR = 10_000n;
+const TOTAL_DISTRIBUTION_CAP = 12_500_000n * TOKEN_SCALE;
 
-export const SALE_CAP = (TOTAL_DISTRIBUTION_CAP * BONUS_BPS_DENOMINATOR) /
+const SALE_CAP = (TOTAL_DISTRIBUTION_CAP * BONUS_BPS_DENOMINATOR) /
   (BONUS_BPS_DENOMINATOR + BONUS_BPS);
-export const BONUS_CAP = TOTAL_DISTRIBUTION_CAP - SALE_CAP;
+const BONUS_CAP = TOTAL_DISTRIBUTION_CAP - SALE_CAP;
 
-export function parseTokenAmount(value) {
-  if (typeof value !== "string" || !/^(0|[1-9]\\d*)(\\.\\d{1,18})?$/.test(value)) {
+function parseTokenAmount(value) {
+  if (typeof value !== "string" || !/^(0|[1-9]\d*)(\.\d{1,18})?$/.test(value)) {
     throw new TypeError("Token amount must be a plain decimal string with up to 18 decimals.");
   }
   const parts = value.split(".");
@@ -24,14 +23,14 @@ export function parseTokenAmount(value) {
     BigInt((fraction + "0".repeat(TOKEN_DECIMALS)).slice(0, TOKEN_DECIMALS));
 }
 
-export function formatUnits(units, decimals = TOKEN_DECIMALS) {
+function formatUnits(units, decimals = TOKEN_DECIMALS) {
   const scale = 10n ** BigInt(decimals);
   const whole = units / scale;
   const fraction = (units % scale).toString().padStart(decimals, "0").replace(/0+$/, "");
   return fraction ? whole.toString() + "." + fraction : whole.toString();
 }
 
-export function quoteOrder(purchaseAmount) {
+function quoteOrder(purchaseAmount) {
   const purchasedUnits = typeof purchaseAmount === "bigint"
     ? purchaseAmount
     : parseTokenAmount(purchaseAmount);
@@ -46,6 +45,7 @@ export function quoteOrder(purchaseAmount) {
     throw new RangeError("Order exceeds the combined sale and bonus distribution cap.");
   }
 
+  // USDT has 6 decimals; round payment UP to prevent under-collection.
   const numerator = purchasedUnits * PRICE_MICRO_USDT_PER_MAVR;
   const paymentMicroUsdt = (numerator + TOKEN_SCALE - 1n) / TOKEN_SCALE;
 
@@ -60,3 +60,8 @@ export function quoteOrder(purchaseAmount) {
     paymentUsdt: formatUnits(paymentMicroUsdt, 6),
   });
 }
+
+module.exports = {
+  TOKEN_SCALE, TOTAL_DISTRIBUTION_CAP, SALE_CAP, BONUS_CAP,
+  parseTokenAmount, quoteOrder,
+};
