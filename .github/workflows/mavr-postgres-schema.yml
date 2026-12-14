@@ -31,6 +31,14 @@ jobs:
         env:
           PGPASSWORD: mavr_test_password
         run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0001_mavr_sale_schema.sql
+      - name: Apply atomic reservation function
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0002_mavr_reserve_order_function.sql
+      - name: Run atomic reservation function tests
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0002_mavr_reserve_order_function.test.sql
       - name: Run PostgreSQL schema smoke tests
         env:
           PGPASSWORD: mavr_test_password
