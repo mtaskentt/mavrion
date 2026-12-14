@@ -80,6 +80,15 @@ test('same idempotency key and identical order returns the same reservation', as
   assert.equal(store.audit.length, 1);
 });
 
+test('rejects reusing an idempotency key with a different expiry', async () => {
+  const store = activeStore();
+  await createOrder(store, input);
+  await assert.rejects(
+    createOrder(store, { ...input, expiresAt: '2026-12-14T12:30:00.000Z' }),
+    /IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_QUOTE/
+  );
+});
+
 test('rejects reusing an idempotency key for a different wallet or payment config', async () => {
   const store = activeStore();
   await createOrder(store, input);
