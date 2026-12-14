@@ -1,6 +1,9 @@
 name: MAVR PostgreSQL schema checks
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - test/mavr-postgres-schema
