@@ -51,6 +51,14 @@ jobs:
         env:
           PGPASSWORD: mavr_test_password
         run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0004_mavr_release_order_function.test.sql
+      - name: Apply append-only order event protection
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0005_mavr_event_immutability.sql
+      - name: Test append-only order event protection
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0005_mavr_event_immutability.test.sql
       - name: Run concurrent reservation oversell test
         env:
           PGPASSWORD: mavr_test_password
