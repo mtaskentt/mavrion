@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>MAVRION | MAVR Katılım Önizlemesi</title>
+<style>
+:root{color-scheme:dark;--bg:#030711;--panel:#0b1729;--line:rgba(126,174,226,.2);--blue:#39a8ff;--muted:#a8b8ce;--white:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,rgba(35,145,255,.17),transparent 38%),var(--bg);color:var(--white);font:16px Arial,sans-serif;line-height:1.6}
+main{width:min(760px,92%);margin:48px auto}.brand{text-align:center;font-weight:900;letter-spacing:4px;font-size:24px}.brand span{color:var(--blue)}.tag{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin:4px 0 30px}
+.panel{background:linear-gradient(145deg,#0d1c31,#07101e);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,38px);margin:18px 0}
+.status{display:inline-block;border:1px solid rgba(255,190,90,.4);color:#ffd18a;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:20px 0 12px}p{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.fact{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:13px}.fact small{display:block;color:#8198b5;font-size:10px}.fact strong{font-size:13px}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.wallet{border:1px solid var(--line);background:#081426;color:var(--white);border-radius:12px;padding:18px;text-align:left;cursor:pointer;font-weight:bold}.wallet small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}.wallet[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#0b2138}
+.notice{border-left:3px solid #e6ad56;padding:12px 15px;background:#e6ad5610;color:#f1d7aa;font-size:13px;margin-top:20px}
+button:focus-visible{outline:2px solid white;outline-offset:3px}.back{display:inline-block;color:var(--blue);margin:12px 0;text-decoration:none;font-size:13px}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.wallets{grid-template-columns:1fr}main{margin:28px auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">MAVR<span>ION</span> NETWORK</div>
+<div class="tag">BEYOND EVERY NETWORK</div>
+<section class="panel">
+<span class="status">ÖN HAZIRLIK · SATIŞ AÇIK DEĞİL</span>
+<h1>MAVR Katılım Merkezi</h1>
+<p>Bu sayfa, MAVR token katılım ve cüzdan seçimi ekranının önizlemesidir. Ana ağ tokeni ve satış henüz aktif değildir.</p>
+<div class="facts">
+<div class="fact"><small>TOKEN</small><strong>MAVR</strong></div>
+<div class="fact"><small>PLANLANAN AĞ</small><strong>TRON</strong></div>
+<div class="fact"><small>PLANLANAN ARZ</small><strong>150.000.000</strong></div>
+</div>
+<h2>Cüzdanını seç</h2>
+<p>Şimdilik yalnızca arayüz seçimini deneyebilirsin. Bu seçim cüzdanına bağlanmaz ve herhangi bir işlem başlatmaz.</p>
+<div class="wallets">
+<button class="wallet" type="button" aria-pressed="false" data-wallet="TronLink">TronLink<small>TRON cüzdanı</small></button>
+<button class="wallet" type="button" aria-pressed="false" data-wallet="Trust Wallet">Trust Wallet<small>TRON ağı destekli cüzdan</small></button>
+</div>
+<p id="selection" aria-live="polite">Henüz cüzdan seçilmedi.</p>
+<div class="notice"><strong>Önemli:</strong> Bu önizlemede ödeme, token alımı, hediye dağıtımı veya cüzdan bağlantısı yoktur. Ana ağ sözleşmesi, güvenlik kontrolleri ve gerekli hukuki değerlendirmeler tamamlanmadan satış ya da dağıtım başlatılmayacaktır. Hiçbir koşulda kurtarma kelimeni veya özel anahtarını bir web sitesine girme.</div>
+</section>
+<a class="back" href="./index.html">← MAVRION ana sayfasına dön</a>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('[data-wallet]')];
+const output=document.getElementById('selection');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ output.textContent=button.dataset.wallet+' seçildi. Bu yalnızca arayüz önizlemesidir; cüzdan bağlantısı yapılmadı.';
+}));
+</script>
+</body>
+</html>
