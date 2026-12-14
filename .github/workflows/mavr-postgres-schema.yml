@@ -1,0 +1,75 @@
+name: MAVR PostgreSQL schema checks
+
+on:
+  push:
+    branches:
+      - test/mavr-postgres-schema
+      - test/mavr-postgres-schema-final
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: mavr_test_password
+          POSTGRES_DB: mavr_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mavr_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply reference schema
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0001_mavr_sale_schema.sql
+      - name: Apply atomic reservation function
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0002_mavr_reserve_order_function.sql
+      - name: Run atomic reservation function tests
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0002_mavr_reserve_order_function.test.sql
+      - name: Run PostgreSQL schema smoke tests
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0001_mavr_sale_schema.test.sql
+      - name: Apply atomic reservation release function
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0004_mavr_release_order_function.sql
+      - name: Run reservation expiry and cancellation tests
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0004_mavr_release_order_function.test.sql
+      - name: Apply append-only order event protection
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0005_mavr_event_immutability.sql
+      - name: Test append-only order event protection
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0005_mavr_event_immutability.test.sql
+      - name: Run concurrent reservation oversell test
+        env:
+          PGPASSWORD: mavr_test_password
+        run: bash db/reference/0003_mavr_concurrency_test.sh
+
+      - name: Apply least-privilege runtime roles
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0006_mavr_least_privilege_roles.sql
+      - name: Test runtime role boundaries
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0006_mavr_least_privilege_roles.test.sql
