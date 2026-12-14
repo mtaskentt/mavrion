@@ -52,3 +52,22 @@ and explicit activation approval.
   policies.
 - Obtain Turkish legal review and independent security review before any public
   offer or payment collection.
+
+## Reservation expiry and cancellation
+
+`mavr_release_order(order_id, reason, now)` is a reference-only PostgreSQL
+routine for releasing an unpaid reservation. It locks the campaign first and
+the order second, matching the reservation routine's lock order.
+
+- `expired` is accepted only after the stored expiry time.
+- `cancelled` can be requested before expiry.
+- Both paths require payment status `not_paid` and delivery status
+  `not_queued`; an incoming but unconfirmed payment is deliberately protected.
+- A repeated call for an already terminal reservation returns the existing
+  order without decrementing inventory or appending another release event.
+- Counter underflow or mismatched inventory is rejected; all updates and the
+  audit event are part of the caller's transaction.
+
+A production expiry worker still needs authenticated scheduling, bounded
+batches, retry/backoff, monitoring, and a reviewed policy for chain-detected
+payments. This routine does not inspect TRON or prove whether a payment arrived.
