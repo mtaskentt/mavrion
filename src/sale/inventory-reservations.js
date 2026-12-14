@@ -9,7 +9,7 @@
 const MAX_UINT = (1n << 256n) - 1n;
 
 function toBaseUnits(value, field) {
-  if (typeof value !== 'string' || !/^(0|[1-9]\\d*)$/.test(value)) {
+  if (typeof value !== 'string' || !/^(0|[1-9]\d*)$/.test(value)) {
     throw new TypeError(field + ' must be an unsigned integer string');
   }
   const parsed = BigInt(value);
