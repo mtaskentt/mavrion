@@ -18,6 +18,7 @@ $$;
 -- SECURITY DEFINER is safe only when untrusted users cannot create objects in
 -- the function search_path. This reference schema currently uses public.
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT CREATE ON SCHEMA public TO mavr_schema_owner;
 GRANT USAGE ON SCHEMA public TO mavr_app_runtime;
 
 -- Remove ambient/default access before granting the narrow runtime interface.
@@ -40,6 +41,9 @@ ALTER FUNCTION public.mavr_reserve_order(
 ) OWNER TO mavr_schema_owner;
 ALTER FUNCTION public.mavr_release_order(uuid, text, timestamptz) OWNER TO mavr_schema_owner;
 ALTER FUNCTION public.mavr_reject_order_event_mutation() OWNER TO mavr_schema_owner;
+
+-- Ownership transfers require temporary CREATE on the containing schema.
+REVOKE CREATE ON SCHEMA public FROM mavr_schema_owner;
 
 -- Fixed search_path plus no CREATE on public prevents object-shadowing attacks.
 ALTER FUNCTION public.mavr_reserve_order(
