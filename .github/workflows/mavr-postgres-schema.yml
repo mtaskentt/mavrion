@@ -43,6 +43,14 @@ jobs:
         env:
           PGPASSWORD: mavr_test_password
         run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0001_mavr_sale_schema.test.sql
+      - name: Apply atomic reservation release function
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0004_mavr_release_order_function.sql
+      - name: Run reservation expiry and cancellation tests
+        env:
+          PGPASSWORD: mavr_test_password
+        run: psql -h localhost -U postgres -d mavr_test -v ON_ERROR_STOP=1 -f db/reference/0004_mavr_release_order_function.test.sql
       - name: Run concurrent reservation oversell test
         env:
           PGPASSWORD: mavr_test_password
