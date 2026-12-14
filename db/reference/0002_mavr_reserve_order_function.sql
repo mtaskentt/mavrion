@@ -27,12 +27,20 @@ BEGIN
   IF p_order_id IS NULL OR p_campaign_id IS NULL THEN
     RAISE EXCEPTION 'ORDER_OR_CAMPAIGN_ID_REQUIRED';
   END IF;
+  IF p_order_number IS NULL OR length(p_order_number) NOT BETWEEN 6 AND 64 OR
+     p_buyer_wallet_address IS NULL OR length(p_buyer_wallet_address) NOT BETWEEN 20 AND 128 OR
+     p_payment_asset_id IS NULL OR length(p_payment_asset_id) NOT BETWEEN 3 AND 80 THEN
+    RAISE EXCEPTION 'INVALID_ORDER_IDENTITY_FIELDS';
+  END IF;
   IF p_idempotency_key IS NULL OR length(p_idempotency_key) NOT BETWEEN 8 AND 128 THEN
     RAISE EXCEPTION 'INVALID_IDEMPOTENCY_KEY';
   END IF;
   IF p_sale_amount_base_units IS NULL OR p_sale_amount_base_units <= 0 OR
+     p_sale_amount_base_units <> trunc(p_sale_amount_base_units) OR
      p_bonus_amount_base_units IS NULL OR p_bonus_amount_base_units < 0 OR
-     p_payment_micro_usdt IS NULL OR p_payment_micro_usdt <= 0 THEN
+     p_bonus_amount_base_units <> trunc(p_bonus_amount_base_units) OR
+     p_payment_micro_usdt IS NULL OR p_payment_micro_usdt <= 0 OR
+     p_payment_micro_usdt <> trunc(p_payment_micro_usdt) THEN
     RAISE EXCEPTION 'INVALID_ORDER_AMOUNTS';
   END IF;
   IF p_expires_at IS NULL OR p_created_at IS NULL OR p_expires_at <= p_created_at THEN
