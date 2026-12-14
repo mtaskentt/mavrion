@@ -1,9 +1,9 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import {
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
   BONUS_CAP, SALE_CAP, TOTAL_DISTRIBUTION_CAP, TOKEN_SCALE,
   parseTokenAmount, quoteOrder,
-} from "./order-engine.js";
+} = require("./order-engine.js");
 
 test("quotes 100 MAVR at 0.055 USDT with a 10% bonus", () => {
   const q = quoteOrder("100");
