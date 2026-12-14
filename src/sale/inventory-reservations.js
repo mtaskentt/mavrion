@@ -9,7 +9,7 @@
 const MAX_UINT = (1n << 256n) - 1n;
 
 function toBaseUnits(value, field) {
-  if (typeof value !== 'string' || !/^(0|[1-9]\d*)$/.test(value)) {
+  if (typeof value !== 'string' || !/^(0|[1-9]\\d*)$/.test(value)) {
     throw new TypeError(field + ' must be an unsigned integer string');
   }
   const parsed = BigInt(value);
@@ -28,7 +28,9 @@ function sameQuote(existing, requested) {
     existing.buyerWalletAddress === requested.buyerWalletAddress &&
     existing.paymentMicroUsdt === requested.paymentMicroUsdt &&
     existing.campaignVersion === requested.campaignVersion &&
-    existing.paymentAssetId === requested.paymentAssetId;
+    existing.paymentAssetId === requested.paymentAssetId &&
+    existing.createdAt === requested.createdAt &&
+    existing.expiresAt === requested.expiresAt;
 }
 
 /**
@@ -73,7 +75,9 @@ async function reserveInventory(store, input) {
     buyerWalletAddress: input.buyerWalletAddress,
     paymentMicroUsdt: input.paymentMicroUsdt,
     campaignVersion: input.campaignVersion,
-    paymentAssetId: input.paymentAssetId
+    paymentAssetId: input.paymentAssetId,
+    createdAt: input.createdAt,
+    expiresAt: input.expiresAt
   };
 
   return store.withTransaction(async (tx) => {
@@ -101,9 +105,7 @@ async function reserveInventory(store, input) {
     const record = {
       idempotencyKey: input.idempotencyKey,
       ...requested,
-      status: 'reserved',
-      expiresAt: input.expiresAt,
-      createdAt: input.createdAt
+      status: 'reserved'
     };
 
     await tx.incrementReservedInventory({
