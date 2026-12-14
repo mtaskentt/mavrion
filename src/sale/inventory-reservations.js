@@ -9,7 +9,7 @@
 const MAX_UINT = (1n << 256n) - 1n;
 
 function toBaseUnits(value, field) {
-  if (typeof value !== 'string' || !/^(0|[1-9]\\d*)$/.test(value)) {
+  if (typeof value !== 'string' || !/^(0|[1-9]\d*)$/.test(value)) {
     throw new TypeError(field + ' must be an unsigned integer string');
   }
   const parsed = BigInt(value);
@@ -22,7 +22,13 @@ function toBaseUnits(value, field) {
 function sameQuote(existing, requested) {
   return existing.saleAmountBaseUnits === requested.saleAmountBaseUnits &&
     existing.bonusAmountBaseUnits === requested.bonusAmountBaseUnits &&
-    existing.totalAmountBaseUnits === requested.totalAmountBaseUnits;
+    existing.totalAmountBaseUnits === requested.totalAmountBaseUnits &&
+    existing.orderId === requested.orderId &&
+    existing.orderNumber === requested.orderNumber &&
+    existing.buyerWalletAddress === requested.buyerWalletAddress &&
+    existing.paymentMicroUsdt === requested.paymentMicroUsdt &&
+    existing.campaignVersion === requested.campaignVersion &&
+    existing.paymentAssetId === requested.paymentAssetId;
 }
 
 /**
@@ -61,7 +67,13 @@ async function reserveInventory(store, input) {
   const requested = {
     saleAmountBaseUnits: sale.toString(),
     bonusAmountBaseUnits: bonus.toString(),
-    totalAmountBaseUnits: total.toString()
+    totalAmountBaseUnits: total.toString(),
+    orderId: input.orderId,
+    orderNumber: input.orderNumber,
+    buyerWalletAddress: input.buyerWalletAddress,
+    paymentMicroUsdt: input.paymentMicroUsdt,
+    campaignVersion: input.campaignVersion,
+    paymentAssetId: input.paymentAssetId
   };
 
   return store.withTransaction(async (tx) => {
@@ -88,9 +100,7 @@ async function reserveInventory(store, input) {
 
     const record = {
       idempotencyKey: input.idempotencyKey,
-      saleAmountBaseUnits: requested.saleAmountBaseUnits,
-      bonusAmountBaseUnits: requested.bonusAmountBaseUnits,
-      totalAmountBaseUnits: requested.totalAmountBaseUnits,
+      ...requested,
       status: 'reserved',
       expiresAt: input.expiresAt,
       createdAt: input.createdAt
