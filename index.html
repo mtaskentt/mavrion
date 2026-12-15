@@ -848,6 +848,7 @@ function setMavrionLanguage(language){
   while((node=walker.nextNode())){
     const parent=node.parentElement;
     if(!parent || ['SCRIPT','STYLE','CODE','BUTTON'].includes(parent.tagName)) continue;
+    if(parent.closest('.hero h1')) continue;
     if(node.__mavrionEnglish===undefined) node.__mavrionEnglish=node.nodeValue;
     const key=node.__mavrionEnglish.trim();
     if(language==='tr' && mavrionTranslations[key]){
