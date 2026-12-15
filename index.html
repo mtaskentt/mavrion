@@ -566,12 +566,14 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 @media(max-width:700px){.launch-grid{grid-template-columns:1fr}.launch-card{padding:24px}}
 
 
-/* MIYA remains at the far right of the existing single header row */
-.nav-links{flex:1;justify-content:center}
-.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:8px 16px;margin-left:4px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:10px;font-weight:900;letter-spacing:1.7px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
+/* Centered MAVRION brand, with MIYA kept at the upper-right */
+.nav{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{order:1;display:block;width:100%;text-align:center;font-size:29px;letter-spacing:4.2px;line-height:1.2}
+.nav-links{order:2;flex:1 0 100%;width:100%;justify-content:center}
+.miya-nav-button{position:absolute;right:0;top:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:8px 16px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:10px;font-weight:900;letter-spacing:1.7px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
 .miya-nav-button:hover{color:#171522!important;filter:brightness(1.09);transform:translateY(-1px)}
-@media(max-width:850px){.nav{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.brand{order:1;flex:1 1 auto}.miya-nav-button{order:2;align-self:auto;margin:0;flex:0 0 auto}.nav-links{order:3;flex:1 0 100%;width:100%;justify-content:center}}
-@media(max-width:560px){.miya-nav-button{min-height:32px;padding:6px 12px;font-size:9px}}
+@media(max-width:850px){.nav{min-height:auto;padding:14px 0;gap:12px}.brand{font-size:28px}.nav-links{flex:1 0 100%;width:100%;justify-content:center}.miya-nav-button{top:12px;right:0}}
+@media(max-width:560px){.brand{font-size:26px;letter-spacing:3px}.miya-nav-button{top:10px;min-height:32px;padding:6px 10px;font-size:9px}.nav-links{gap:12px}}
 </style>
 
 
