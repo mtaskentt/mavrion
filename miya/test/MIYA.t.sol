@@ -3,7 +3,12 @@ pragma solidity 0.8.24;
 
 import {MIYA} from "../contracts/MIYA.sol";
 
+interface Vm {
+    function prank(address msgSender) external;
+}
+
 contract MIYATest {
+    Vm internal constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
     address internal constant FOUNDER = address(0xA11CE);
     address internal constant PROJECT = address(0xB0B);
     address internal constant USER = address(0xCAFE);
@@ -24,6 +29,7 @@ contract MIYATest {
 
     function testStandardTransferHasNoTokenTax() public {
         MIYA token = new MIYA(FOUNDER, PROJECT);
+        vm.prank(FOUNDER);
         token.transfer(USER, 1_000 ether);
         require(token.balanceOf(USER) == 1_000 ether, "recipient amount");
         require(token.balanceOf(FOUNDER) == 25_000_000_000 ether - 1_000 ether, "sender amount");
@@ -31,8 +37,9 @@ contract MIYATest {
 
     function testProjectWalletCanDistributeTokens() public {
         MIYA token = new MIYA(FOUNDER, PROJECT);
-        token.transfer(PROJECT, 0); // zero-value standard transfer remains valid
-        // The project wallet receives its full allocation at deployment.
-        require(token.balanceOf(PROJECT) == 75_000_000_000 ether, "project custody");
+        vm.prank(PROJECT);
+        token.transfer(USER, 10_000 ether);
+        require(token.balanceOf(USER) == 10_000 ether, "community transfer");
+        require(token.balanceOf(PROJECT) == 75_000_000_000 ether - 10_000 ether, "project balance");
     }
 }
