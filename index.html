@@ -565,6 +565,14 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 .launch-note{margin-top:24px;padding:20px;border:1px solid rgba(57,168,255,.2);border-radius:12px;background:rgba(38,156,255,.06);color:#b7cbe2;font-size:12px;line-height:1.8}
 @media(max-width:700px){.launch-grid{grid-template-columns:1fr}.launch-card{padding:24px}}
 
+
+/* Separate MIYA project button beside the MAVRION brand */
+.brand-group{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 17px;border:1px solid rgba(139,207,255,.55);border-radius:7px;background:linear-gradient(120deg,rgba(57,168,255,.16),rgba(57,168,255,.05));color:#b9e2ff;font-size:11px;font-weight:900;letter-spacing:1.8px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.miya-nav-button:hover{background:rgba(57,168,255,.2);border-color:#69bdff;color:#fff;transform:translateY(-1px)}
+@media(max-width:850px){.brand-group{justify-content:center}}
+@media(max-width:560px){.brand-group{gap:12px}.brand{font-size:22px}.miya-nav-button{min-height:35px;padding:8px 14px;font-size:10px}}
+
 </style>
 
 
@@ -600,7 +608,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a>
+    <div class="brand-group"><a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a><a class="miya-nav-button" href="./miya.html" aria-label="Visit MIYA project page">MIYA</a></div>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#vision">VISION</a>
       <a href="#ecosystem">ECOSYSTEM</a>
