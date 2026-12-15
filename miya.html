@@ -28,6 +28,52 @@ section{padding:72px 0;border-top:1px solid var(--line)}.section-head{max-width:
 footer{padding:25px 0;color:#928a86;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:#e7d1b8}
 @media(max-width:760px){.hero-grid,.story-grid{grid-template-columns:1fr}.hero{padding:60px 0 48px}.mascot-stage{min-height:330px;grid-row:1}.mascot{width:220px;height:235px}.mascot .dog-art{width:188px;height:198px}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:16px 4%;background:#171720;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.token-grid{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr}.tag-one{left:0}.tag-two{right:0}section{padding:58px 0}}
 @media(max-width:420px){.legend{grid-template-columns:1fr}.metric strong{font-size:16px}.hero h1{font-size:60px}.mascot-stage{min-height:290px}}
+
+/* MIYA visual refinement — premium, warm and mobile-first */
+:root{--bg:#0d0d13;--panel:#17171f;--panel2:#201e25;--cream:#fff8ef;--muted:#c0b6ae;--gold:#e9ad68;--pink:#e9a18f;--line:rgba(255,248,239,.11);--green:#9dd9b4}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(233,173,104,.10),transparent 38%),var(--bg)}
+header{background:rgba(13,13,19,.82);border-bottom-color:rgba(255,248,239,.09)}
+.nav{height:76px}.brand{letter-spacing:2.5px}.navlinks{gap:27px}
+.hero{padding:76px 0 84px;background:radial-gradient(ellipse at 72% 40%,rgba(233,173,104,.13),transparent 34%),radial-gradient(ellipse at 12% 80%,rgba(233,161,143,.07),transparent 36%)}
+.hero-grid{gap:54px}.eyebrow,.kicker{letter-spacing:2.6px}
+.miya-wordmark{font-size:clamp(76px,10vw,116px);letter-spacing:-.085em}
+.tagline{font-weight:650;color:#f5dfc8;line-height:1.35}
+.lead{font-size:15px;line-height:1.85;max-width:490px}
+.mascot-stage{min-height:460px}
+.mascot-photo{width:min(430px,100%);aspect-ratio:4/5;object-fit:cover;object-position:center 38%;border-radius:34px;border:1px solid rgba(255,231,203,.2);box-shadow:0 30px 90px rgba(0,0,0,.52),0 0 70px rgba(233,173,104,.08)}
+.halo{width:min(410px,88vw);border-color:rgba(233,173,104,.15)}
+.float-tag{backdrop-filter:blur(12px);background:rgba(24,22,26,.78);border-color:rgba(255,248,239,.14);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.tag-one{top:8%;left:-2%}.tag-two{right:-2%;bottom:12%}
+.btn{border-radius:999px;min-height:48px;padding:13px 22px;box-shadow:0 8px 24px rgba(233,173,104,.13)}
+.btn.ghost{border-radius:999px}
+section{padding:82px 0;border-top-color:rgba(255,248,239,.09)}
+.section-head h2{font-weight:800;letter-spacing:-.055em}
+.section-head p{line-height:1.85}
+.story-card,.token-panel,.road,.faq details{border-color:rgba(255,248,239,.10);box-shadow:0 18px 45px rgba(0,0,0,.13)}
+.story-card{padding:34px;border-radius:22px;background:linear-gradient(145deg,rgba(35,31,37,.96),rgba(21,20,27,.96))}
+.quote{font-size:clamp(23px,3vw,30px);line-height:1.3}
+.token-panel{padding:32px;border-radius:22px;background:linear-gradient(145deg,#211e25,#15151d)}
+.metric{background:rgba(255,255,255,.025);border-radius:15px;padding:19px}
+.metric strong{font-size:20px;letter-spacing:-.5px}
+.road{border-radius:17px;padding:23px;background:linear-gradient(145deg,#1b1a22,#15151c)}
+.road h3{font-size:16px}.road p{line-height:1.8}
+.faq details{border-radius:14px;background:#17171f;padding:18px 20px}
+.faq summary{font-size:14px}
+.community{border-radius:24px;padding:42px;background:radial-gradient(circle at 88% 10%,rgba(233,173,104,.15),transparent 34%),linear-gradient(135deg,#211e25,#15151d);box-shadow:0 22px 55px rgba(0,0,0,.18)}
+.community p{line-height:1.85}
+.socials a{border-radius:999px;transition:.2s}.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+footer{padding:30px 0}
+@media(max-width:760px){
+ .hero{padding:48px 0 58px}.hero-grid{gap:24px}
+ .mascot-stage{min-height:0;grid-row:1;padding:4px 14px 12px}
+ .mascot-photo{width:min(340px,88%);aspect-ratio:4/5;border-radius:28px}
+ .halo{width:min(320px,84vw)}
+ .tag-one{left:-1%;top:6%}.tag-two{right:-1%;bottom:9%}
+ section{padding:64px 0}.story-card{padding:25px}.token-panel{padding:22px}
+ .community{padding:28px 23px}
+}
+@media(max-width:420px){.miya-wordmark{font-size:76px}.hero h1{font-size:76px}.mascot-photo{width:100%}.metric strong{font-size:17px}}
+
 </style>
 </head>
 <body>
