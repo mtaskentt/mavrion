@@ -566,14 +566,12 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 @media(max-width:700px){.launch-grid{grid-template-columns:1fr}.launch-card{padding:24px}}
 
 
-/* MIYA sits at the far right of the MAVRION brand row; navigation remains below */
-.nav{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding:12px 0}
-.header-brand-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;width:100%}
-.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:8px 16px;margin:0 0 0 16px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:10px;font-weight:900;letter-spacing:1.7px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
+/* MIYA remains at the far right of the existing single header row */
+.nav-links{flex:1;justify-content:center}
+.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:8px 16px;margin-left:4px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:10px;font-weight:900;letter-spacing:1.7px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
 .miya-nav-button:hover{color:#171522!important;filter:brightness(1.09);transform:translateY(-1px)}
-@media(max-width:850px){.nav{flex-direction:column;align-items:stretch}.header-brand-row{width:100%}.nav-links{justify-content:center}}
-@media(max-width:560px){.header-brand-row{min-height:38px}.miya-nav-button{min-height:32px;padding:6px 12px;font-size:9px}.nav-links{gap:12px}}
+@media(max-width:850px){.nav{flex-direction:column}.nav-links{flex:initial;justify-content:center}.miya-nav-button{align-self:flex-end;margin:0}}
+@media(max-width:560px){.miya-nav-button{min-height:32px;padding:6px 12px;font-size:9px}}
 </style>
 
 
@@ -609,10 +607,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 <body>
 <header>
   <div class="container nav">
-    <div class="header-brand-row">
-      <a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a>
-      <a class="miya-nav-button" href="./miya.html" aria-label="Visit MIYA project page">MIYA</a>
-    </div>
+    <a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#vision">VISION</a>
       <a href="#ecosystem">ECOSYSTEM</a>
@@ -623,6 +618,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
       <a href="#roadmap">ROADMAP</a>
       <a href="#community">COMMUNITY</a>
     </nav>
+    <a class="miya-nav-button" href="./miya.html" aria-label="Visit MIYA project page">MIYA</a>
   </div>
 </header>
 <main>
