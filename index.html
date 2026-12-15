@@ -581,6 +581,12 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 .wallet-list p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .wallet-list code{overflow-wrap:anywhere;color:#dcecff}
 @media(max-width:560px){.token-facts{grid-template-columns:1fr 1fr}.wallet-list p{font-size:11px}}
+
+/* Final accessibility and narrow-screen polish */
+html{scroll-padding-top:110px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #8bcfff;outline-offset:4px;border-radius:4px}
+@media(max-width:390px){.brand{font-size:25px;letter-spacing:2.5px}.lang-nav-button,.miya-nav-button{padding-left:7px;padding-right:7px}.nav-links{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
 
@@ -675,14 +681,14 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
       <div class="token-copy">
         <div class="token-status">SHASTA TESTNET PROTOTYPE</div>
         <h2 class="section-title">A Token With a Bigger Vision.</h2>
-        <p class="section-text">MAVR (MAVRION) is deployed as a fixed-supply TRC-20 token on the TRON Shasta testnet. The test deployment uses a maximum supply of 150,000,000 MAVR and 18 decimals, assigned across six predefined wallets. This is a test-network token only; the separate TRON Mainnet deployment has not taken place.</p>
+        <p class="section-text">The repository records a fixed-supply MAVR TRC-20 prototype on the TRON Shasta testnet, with a planned maximum supply of 150,000,000 MAVR and 18 decimals across six allocation wallets. The recorded contract address, transaction receipt, deployed bytecode, constructor arguments and wallet balances still require independent verification. This is not a Mainnet token.</p>
         <div class="token-facts">
           <div><span>NETWORK</span><strong>TRON · SHASTA TESTNET</strong></div>
           <div><span>FIXED SUPPLY</span><strong>150,000,000 MAVR</strong></div>
           <div><span>DECIMALS</span><strong>18</strong></div>
         </div>
         <div class="hero-buttons" style="margin-top:18px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj" target="_blank" rel="noopener noreferrer">VIEW TESTNET CONTRACT</a>
+          <a class="btn btn-primary" href="https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj" target="_blank" rel="noopener noreferrer">VIEW RECORDED TESTNET ADDRESS</a>
           <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/blob/main/contracts/MAVR.sol" target="_blank" rel="noopener noreferrer">READ SOURCE CODE</a>
           <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/blob/main/docs/MAVRION-MAINNET-LAUNCH-PLAN.md" target="_blank" rel="noopener noreferrer">MAINNET READINESS PLAN</a>
           <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/blob/main/docs/SUNSWAP-LIQUIDITY-READY.md" target="_blank" rel="noopener noreferrer">SUNSWAP LIQUIDITY PLAN</a>
@@ -699,9 +705,9 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
   <div class="container">
     <div class="section-label">FIXED SUPPLY & ALLOCATION</div>
     <h2 class="section-title">150 Million MAVR. Six Defined Allocations.</h2>
-    <p class="section-text">The MAVRION Shasta testnet deployment uses a fixed supply of 150,000,000 MAVR, created once at deployment and assigned to six distinct wallets. The same allocation design is intended for a separate Mainnet deployment after technical, security, legal and funding readiness checks.</p>
+    <p class="section-text">The repository records a Shasta testnet prototype with a fixed supply of 150,000,000 MAVR, intended to be assigned to six distinct wallets. The same allocation design is proposed for a separate Mainnet deployment after technical, security, legal and funding readiness checks.</p>
     <div class="token-box">
-      <div class="token-status">SHASTA DEPLOYMENT · MAINNET NOT YET LIVE</div>
+      <div class="token-status">SHASTA TESTNET RECORD · MAINNET NOT LIVE</div>
       <div class="token-facts">
         <div><span>FOUNDER</span><strong>37,500,000 · 25%</strong></div>
         <div><span>COMMUNITY & ECOSYSTEM</span><strong>37,500,000 · 25%</strong></div>
@@ -716,7 +722,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
         <a class="btn btn-primary" href="https://github.com/mtaskentt/mavrion/blob/main/contracts/MAVR.sol" target="_blank" rel="noopener noreferrer">READ SIX-ALLOCATION CONTRACT</a>
         <a class="btn btn-outline" href="https://github.com/mtaskentt/mavrion/pull/2" target="_blank" rel="noopener noreferrer">VIEW CONTRACT REVIEW</a>
       </div>
-      <p class="disclaimer">The six-wallet allocation is deployed on Shasta for testing. It is not a Mainnet token distribution, public sale, exchange listing or liquidity pool. Mainnet requires a new deployment using the same source design and wallet addresses, followed by source verification and liquidity setup. No price or investment return is promised.</p>
+      <p class="disclaimer">The repository records a six-wallet Shasta testnet deployment, but its transaction receipt, constructor arguments and resulting balances have not yet been independently confirmed. This is not a Mainnet token distribution, public sale, exchange listing or liquidity pool. Mainnet requires a separate deployment, source verification and liquidity setup. No price or investment return is promised.</p>
     </div>
   </div>
 </section>
@@ -724,19 +730,20 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 <section id="network" class="token-section">
   <div class="container">
     <div class="section-label">ON-CHAIN RECORDS &amp; OFFICIAL LINKS</div>
-    <h2 class="section-title">Verify the MAVR Shasta Prototype.</h2>
-    <p class="section-text">Public records for the TRON Shasta test deployment. Shasta is a test network; MAVR has not been deployed to TRON Mainnet.</p>
+    <h2 class="section-title">Review the MAVR Shasta Testnet Record.</h2>
+    <p class="section-text">The repository records the following Shasta testnet address and transaction. The contract receipt, deployed bytecode, constructor arguments and six allocation balances still require independent verification. MAVR has not been deployed to TRON Mainnet.</p>
     <div class="token-box">
       <div class="token-status"><span class="status-dot"></span> SHASTA TESTNET · NOT MAINNET</div>
       <div class="token-facts">
         <div><span>TESTNET CONTRACT</span><strong style="overflow-wrap:anywhere">TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj</strong></div>
         <div><span>DEPLOYER WALLET</span><strong style="overflow-wrap:anywhere">TZAirtevyep43gNubEifv8eSF6tFRS8Dxw</strong></div>
-        <div><span>DEPLOYMENT TX</span><strong>Shasta · confirmed record</strong></div>
+        <div><span>DEPLOYMENT TX</span><strong>Repository record · verification pending</strong></div>
       </div>
-      <p><a href="https://shasta.tronscan.org/transaction/7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa" target="_blank" rel="noopener noreferrer">VIEW DEPLOYMENT TRANSACTION ↗</a></p>
+      <p><a href="https://shasta.tronscan.org/transaction/7f28cce2c7a161c0d01a8214fdea79f6a18d2fee1f1a4868605468665c52f5fa" target="_blank" rel="noopener noreferrer">CHECK RECORDED TRANSACTION ↗</a></p>
       <p style="margin-top:14px"><strong>Mainnet status:</strong> No Mainnet contract has been deployed. The future Mainnet version requires a separate deployment; the Shasta token will not migrate.</p>
+      <p class="disclaimer">The six addresses below are repository records only. Their constructor roles and on-chain balances have not yet been independently verified.</p>
       <details class="wallet-details">
-        <summary>SHOW SIX SHASTA ALLOCATION WALLETS</summary>
+        <summary>SHOW SIX RECORDED ALLOCATION ADDRESSES</summary>
         <div class="wallet-list">
           <p><strong>Founder · 37,500,000:</strong> <code>TZAirtevyep43gNubEifv8eSF6tFRS8Dxw</code></p>
           <p><strong>Community · 37,500,000:</strong> <code>TGjkoer956u5E1rxrotFAgjKv3WxbY1UYA</code></p>
@@ -747,7 +754,7 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
         </div>
       </details>
       <div class="hero-buttons" style="margin-top:24px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj" target="_blank" rel="noopener noreferrer">CONTRACT OVERVIEW</a>
+        <a class="btn btn-primary" href="https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj" target="_blank" rel="noopener noreferrer">OPEN RECORDED CONTRACT PAGE</a>
         <a class="btn btn-outline" href="https://shasta.tronscan.org/contract/TPh8DrFdUWQa8PfCSh6M3auPkxXFUqnjwj/code" target="_blank" rel="noopener noreferrer">VIEW VERIFIED CODE PAGE</a>
         <a class="btn btn-outline" href="https://shasta.tronscan.org/#/address/TZAirtevyep43gNubEifv8eSF6tFRS8Dxw" target="_blank" rel="noopener noreferrer">DEPLOYER WALLET</a>
       </div>
