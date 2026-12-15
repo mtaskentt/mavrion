@@ -58,6 +58,11 @@ footer{padding:27px 0;border-top:1px solid var(--line);color:#8492a1;font-size:1
 .social-links a:hover{background:rgba(229,173,112,.12);border-color:var(--gold)}
 .social-disclaimer{font-size:10px!important;color:#8292a3!important;margin-top:17px!important}
 @media(max-width:620px){.socialhub{grid-template-columns:1fr}.sale-actions .btn{width:100%}}
+
+/* Final accessibility and narrow-screen polish */
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:4px}
+@media(max-width:380px){.wrap{width:calc(100% - 28px)}.brand{font-size:17px;letter-spacing:3px}.navlinks{gap:6px;font-size:8px}.navright{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
