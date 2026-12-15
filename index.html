@@ -566,11 +566,12 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 @media(max-width:700px){.launch-grid{grid-template-columns:1fr}.launch-card{padding:24px}}
 
 
-/* MIYA button aligned at the far right of the navigation */
-.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 19px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:11px;font-weight:900;letter-spacing:1.8px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
+/* MIYA button beside the MAVRION brand */
+.brand-lockup{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.miya-nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 14px;border:1px solid rgba(210,180,120,.72);border-radius:7px;background:linear-gradient(135deg,#d9bd87,#b9955d);color:#171522!important;font-size:10px;font-weight:900;letter-spacing:1.7px;box-shadow:0 5px 18px rgba(185,149,93,.2);transition:filter .2s ease,transform .2s ease}
 .miya-nav-button:hover{color:#171522!important;filter:brightness(1.09);transform:translateY(-1px)}
-@media(max-width:850px){.miya-nav-button{margin-left:4px}}
-@media(max-width:560px){.miya-nav-button{min-height:35px;padding:8px 15px;font-size:10px}}
+@media(max-width:850px){.brand-lockup{gap:11px}}
+@media(max-width:560px){.brand-lockup{gap:9px}.miya-nav-button{min-height:31px;padding:6px 11px;font-size:9px}}
 </style>
 
 
@@ -606,7 +607,9 @@ footer{border-top:1px solid rgba(126,174,226,.14);background:#02050c}
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a>
+    <div class="brand-lockup">
+      <a class="brand" translate="no" href="#home" aria-label="MAVRION NETWORK home">MAVR<span>ION</span></a>
+    </div>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#vision">VISION</a>
       <a href="#ecosystem">ECOSYSTEM</a>
