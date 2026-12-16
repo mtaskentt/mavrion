@@ -70,6 +70,8 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
+      - name: Install pinned OpenZeppelin contracts
+        run: forge install OpenZeppelin/openzeppelin-contracts@v5.4.0 --no-commit
       - name: Build contracts
         run: forge build
       - name: Run tests
