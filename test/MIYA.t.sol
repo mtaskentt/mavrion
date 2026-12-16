@@ -20,6 +20,16 @@ contract MIYATest {
         require(token.PUBLIC_ALLOCATION() == 50_000_000_000 ether, "wrong public sub-allocation");
     }
 
+    function testConfirmedFounderAndGeneralWalletAllocations() public {
+        address founder = 0x3720975b0c034bA6427CC3398048504bC7B54243;
+        address general = 0xB6cd17aF9F373EDF319A27C723c2175e7A32145A;
+        MIYA token = new MIYA(founder, general);
+
+        require(token.totalSupply() == 100_000_000_000 ether, "wrong total supply");
+        require(token.balanceOf(founder) == 25_000_000_000 ether, "wrong founder wallet balance");
+        require(token.balanceOf(general) == 75_000_000_000 ether, "wrong general wallet balance");
+    }
+
     function testZeroAddressRejected() public {
         bool reverted = false;
         try new MIYA(address(0), address(0x1002)) returns (MIYA token) {
