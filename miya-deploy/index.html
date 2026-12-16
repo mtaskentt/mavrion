@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<title>MIYA | Mobil Dağıtım Merkezi</title>
+<style>
+:root{color-scheme:dark;--bg:#07101f;--panel:#101d31;--line:#263d5b;--blue:#49a9ff;--text:#edf5ff;--muted:#a9bad0;--green:#4bd6a0;--amber:#ffca70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#112b4a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}.wrap{width:min(760px,92%);margin:0 auto;padding:28px 0 56px}.brand{font-size:13px;letter-spacing:3px;color:var(--blue);font-weight:800}.hero{padding:30px 0 20px}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.05;margin:12px 0}.muted{color:var(--muted)}.panel{background:rgba(16,29,49,.94);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}.tag{display:inline-block;border:1px solid #765b2c;color:var(--amber);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{background:#0b1728;border:1px solid var(--line);border-radius:10px;padding:13px}.fact small{display:block;color:var(--muted);font-size:11px}.fact strong{display:block;overflow-wrap:anywhere}.btn{width:100%;border:0;border-radius:10px;padding:15px 18px;background:var(--blue);color:#04101f;font-size:15px;font-weight:800;margin-top:12px}.btn:disabled{opacity:.45}.status{padding:12px;border-radius:10px;background:#0b1728;border:1px solid var(--line);overflow-wrap:anywhere;margin-top:12px}.ok{color:var(--green)}.warn{color:var(--amber)}code{overflow-wrap:anywhere;color:#b8dcff}footer{font-size:12px;color:var(--muted);padding-top:12px}@media(max-width:480px){.facts{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="brand">MAVRION NETWORK / MIYA</div>
+<header class="hero"><span class="tag">MOBİL HAZIRLIK SÜRÜMÜ</span><h1>MIYA Dağıtım Merkezi</h1><p class="muted">Bu ayrı sayfa, Trust Wallet bağlantısını ve BNB Smart Chain ağını kontrol etmek için hazırlanmıştır. MAVRION ana sayfasına dokunmaz.</p></header>
+<section class="panel">
+<h2>Token yapılandırması</h2>
+<div class="facts">
+<div class="fact"><small>Token</small><strong>MIYA (MIYA)</strong></div>
+<div class="fact"><small>Toplam arz</small><strong>100.000.000.000</strong></div>
+<div class="fact"><small>Ondalık</small><strong>18</strong></div>
+<div class="fact"><small>Ağ</small><strong>BNB Smart Chain</strong></div>
+<div class="fact"><small>Ana ağ Chain ID</small><strong>56 (0x38)</strong></div>
+<div class="fact"><small>Derleme kaynağı</small><strong>contracts/MIYA.sol</strong></div>
+</div>
+</section>
+<section class="panel">
+<h2>Cüzdan bağlantı kontrolü</h2>
+<p class="muted">Yalnızca cüzdan adresini ve seçili ağı okumak için bağlantı ister. Bu sayfa özel anahtar veya kurtarma kelimesi istemez; işlem imzalamaz ve BNB harcatmaz.</p>
+<button class="btn" id="connect">Trust Wallet'ı bağla ve kontrol et</button>
+<div id="status" class="status" aria-live="polite">Henüz cüzdan bağlanmadı.</div>
+</section>
+<section class="panel">
+<h2>Güvenlik durumu</h2>
+<p class="warn"><strong>Dağıtım şu anda kapalıdır.</strong></p>
+<p class="muted">Bu ilk sürüm sözleşme dağıtımı yapmaz. Derleyici çıktısı, sözleşme bytecode'u, constructor parametreleri, tahmini ağ ücreti ve işlem özeti doğrulanmadan hiçbir dağıtım isteği gönderilmeyecektir.</p>
+<p class="muted">Kod bağımsız güvenlik denetiminden geçmemiştir. Ana ağ dağıtımından önce kaynak kod, OpenZeppelin sürümü ve derleme ayarları ayrıca doğrulanmalıdır.</p>
+</section>
+<footer>Resmî ağ bilgisi: BNB Smart Chain Mainnet · Chain ID 56 · RPC bsc-dataseed.bnbchain.org. Bu sayfa bir ön kontrol aracıdır; yatırım tavsiyesi değildir.</footer>
+</main>
+<script>
+const statusBox=document.getElementById('status');
+const button=document.getElementById('connect');
+const RPC='https://bsc-dataseed.bnbchain.org';
+function say(html){statusBox.innerHTML=html;}
+async function rpc(method,params=[]){
+ const response=await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+ if(!response.ok) throw new Error('BNB Chain RPC yanıt vermedi.');
+ const data=await response.json();if(data.error)throw new Error(data.error.message||'RPC hatası');return data.result;
+}
+button.addEventListener('click',async()=>{
+ button.disabled=true;say('Cüzdan bağlantısı bekleniyor…');
+ try{
+  const provider=window.trustwallet?.ethereum||window.ethereum;
+  if(!provider)throw new Error('Cüzdan sağlayıcısı bulunamadı. Sayfayı Trust Wallet uygulamasının DApp tarayıcısında açıp tekrar deneyin.');
+  const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts||!accounts.length)throw new Error('Cüzdan hesabı paylaşılmadı.');
+  const chain=await provider.request({method:'eth_chainId'});
+  const address=accounts[0];
+  const balance=await rpc('eth_getBalance',[address,'latest']);
+  const bnb=Number(BigInt(balance))/1e18;
+  const networkOk=chain.toLowerCase()==='0x38';
+  say('<strong class="'+(networkOk?'ok':'warn')+'">'+(networkOk?'BNB Smart Chain ana ağı doğrulandı.':'Yanlış ağ seçili. Ana ağ Chain ID 56 olmalı.')+'</strong><br>Cüzdan: <code>'+address+'</code><br>Chain ID: <code>'+chain+'</code><br>BNB bakiyesi: <strong>'+bnb.toFixed(6)+' BNB</strong><br><span class="muted">Bu kontrol yalnızca okuma yaptı. Hiçbir işlem imzalanmadı.</span>');
+ }catch(error){say('<span class="warn">'+String(error.message||error)+'</span>');}
+ finally{button.disabled=false;}
+});
+</script>
+</body></html>
