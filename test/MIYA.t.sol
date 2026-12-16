@@ -23,7 +23,12 @@ contract MIYATest {
     }
 
     function testZeroAddressRejected() public {
-        (bool ok,) = address(new MIYA).call("");
-        ok;
+        bool reverted = false;
+        try new MIYA(address(0), address(0x1002), address(0x1003), address(0x1004)) returns (MIYA token) {
+            token;
+        } catch {
+            reverted = true;
+        }
+        require(reverted, "zero address must be rejected");
     }
 }
