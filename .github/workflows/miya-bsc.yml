@@ -35,3 +35,8 @@ jobs:
         run: forge build contracts/MIYA.sol
       - name: Run MIYA tests
         run: forge test --match-path test/MIYA.t.sol -vvv
+      - name: Export deployment bytecode for review
+        run: |
+          echo "MIYA_CREATION_BYTECODE_BEGIN"
+          forge inspect MIYA bytecode
+          echo "MIYA_CREATION_BYTECODE_END"
