@@ -41,23 +41,17 @@
 <script>
 const statusBox=document.getElementById('status');
 const button=document.getElementById('connect');
-const RPC='https://bsc-dataseed.bnbchain.org';
 function say(html){statusBox.innerHTML=html;}
-async function rpc(method,params=[]){
- const response=await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
- if(!response.ok) throw new Error('BNB Chain RPC yanıt vermedi.');
- const data=await response.json();if(data.error)throw new Error(data.error.message||'RPC hatası');return data.result;
-}
 button.addEventListener('click',async()=>{
  button.disabled=true;say('Cüzdan bağlantısı bekleniyor…');
  try{
-  const provider=window.trustwallet?.ethereum||window.ethereum;
-  if(!provider)throw new Error('Cüzdan sağlayıcısı bulunamadı. Sayfayı Trust Wallet uygulamasının DApp tarayıcısında açıp tekrar deneyin.');
+  const provider=window.trustwallet?.ethereum;
+  if(!provider)throw new Error('Trust Wallet sağlayıcısı bulunamadı. Bu kontrol yalnızca Trust Wallet uygulamasının DApp tarayıcısında açıldığında çalışır. Harici tarayıcıdan otomatik yönlendirme kullanma; sayfayı DApp tarayıcısında doğrudan aç.');
   const accounts=await provider.request({method:'eth_requestAccounts'});
   if(!accounts||!accounts.length)throw new Error('Cüzdan hesabı paylaşılmadı.');
   const chain=await provider.request({method:'eth_chainId'});
   const address=accounts[0];
-  const balance=await rpc('eth_getBalance',[address,'latest']);
+  const balance=await provider.request({method:'eth_getBalance',params:[address,'latest']});
   const bnb=Number(BigInt(balance))/1e18;
   const networkOk=chain.toLowerCase()==='0x38';
   say('<strong class="'+(networkOk?'ok':'warn')+'">'+(networkOk?'BNB Smart Chain ana ağı doğrulandı.':'Yanlış ağ seçili. Ana ağ Chain ID 56 olmalı.')+'</strong><br>Cüzdan: <code>'+address+'</code><br>Chain ID: <code>'+chain+'</code><br>BNB bakiyesi: <strong>'+bnb.toFixed(6)+' BNB</strong><br><span class="muted">Bu kontrol yalnızca okuma yaptı. Hiçbir işlem imzalanmadı.</span>');
