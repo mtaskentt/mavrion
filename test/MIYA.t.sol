@@ -21,8 +21,8 @@ contract MIYATest {
     }
 
     function testConfirmedFounderAndGeneralWalletAllocations() public {
-        address founder = address(uint160(0x3720975b0c034ba6427cc3398048504bc7b54243));
-        address general = address(uint160(0xb6cd17af9f373edf319a27c723c2175e7a32145a));
+        address founder = 0x3720975b0c034bA6427CC3398048504bC7B54243;
+        address general = 0xB6cd17aF9F373EDF319A27C723c2175e7A32145A;
         MIYA token = new MIYA(founder, general);
 
         require(token.totalSupply() == 100_000_000_000 ether, "wrong total supply");
