@@ -1,0 +1,37 @@
+name: MIYA BNB Smart Chain checks
+
+on:
+  pull_request:
+    paths:
+      - "contracts/MIYA.sol"
+      - "test/MIYA.t.sol"
+      - "foundry.toml"
+      - ".github/workflows/miya-bsc.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "contracts/MIYA.sol"
+      - "test/MIYA.t.sol"
+      - "foundry.toml"
+      - ".github/workflows/miya-bsc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  miya-bsc-solidity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install pinned OpenZeppelin contracts
+        run: forge install OpenZeppelin/openzeppelin-contracts@v5.4.0 --no-commit
+      - name: Build MIYA
+        run: forge build contracts/MIYA.sol
+      - name: Run MIYA tests
+        run: forge test --match-path test/MIYA.t.sol -vvv
