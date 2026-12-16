@@ -29,5 +29,7 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
+      - name: Install pinned OpenZeppelin contracts
+        run: forge install OpenZeppelin/openzeppelin-contracts@v5.4.0 --no-commit
       - name: Run MAVR tests
         run: forge test -vvv
